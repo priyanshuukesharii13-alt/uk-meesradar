@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://priyanshuukesharii13-alt.github.io/uk-meesradar/sitemap.xml

@@ -1,0 +1,16 @@
+{
+  "name": "UK MEESRadar",
+  "short_name": "MEESRadar",
+  "description": "Commercial EPC & MEES portfolio risk triage for England & Wales.",
+  "start_url": "/uk-meesradar/",
+  "display": "browser",
+  "background_color": "#f4f2ee",
+  "theme_color": "#072a2e",
+  "icons": [
+    {
+      "src": "/uk-meesradar/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
