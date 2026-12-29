@@ -3,1001 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK MEESRadar — Commercial EPC &amp; MEES Portfolio Risk Triage</title>
-  <meta name="description" content="Fixed-fee MEES compliance triage workbooks for UK commercial surveyors, REITs, and asset managers. Public EPC &amp; Rateable Value penalty modeling delivered in 48 hours.">
-  <meta property="og:title" content="UK MEESRadar — Commercial Portfolio MEES Risk Triage">
-  <meta property="og:description" content="Board-ready Excel &amp; PDF risk triage packs for England &amp; Wales non-domestic commercial portfolios.">
+  <title>UK MEESRadar — Commercial EPC &amp; MEES Portfolio Risk Intelligence</title>
+  <meta name="description" content="Independent England &amp; Wales commercial EPC and MEES portfolio risk intelligence. Fixed-fee triage workbooks, Regulation 41 penalty ceiling calculator, and EPC monitoring.">
+  <meta property="og:title" content="UK MEESRadar — Commercial EPC &amp; MEES Portfolio Risk Intelligence">
+  <meta property="og:description" content="Fixed-fee Excel &amp; PDF MEES risk triage packs for England &amp; Wales commercial surveyors, landlords, and asset managers.">
   <meta property="og:type" content="website">
-  <style>
-    :root {
-      --navy: #0b1f3a;
-      --navy-2: #123057;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --bg: #f8fafc;
-      --white: #ffffff;
-      --emerald: #059669;
-      --emerald-bg: #ecfdf5;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --crimson: #b91c1c;
-      --crimson-bg: #fef2f2;
-      --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
-      --radius: 14px;
-      --radius-sm: 9px;
-      --shadow-sm: 0 1px 3px rgba(11, 31, 58, 0.06), 0 1px 2px rgba(11, 31, 58, 0.04);
-      --shadow: 0 12px 32px rgba(11, 31, 58, 0.08);
-      --shadow-lg: 0 24px 60px rgba(11, 31, 58, 0.16);
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: var(--font);
-      color: var(--slate-900);
-      background: var(--bg);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-    .num { font-variant-numeric: tabular-nums; }
-    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate-200);
-    }
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--navy);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .brand span.accent { color: var(--emerald); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--slate-700);
-    }
-    .nav-links a:hover { color: var(--navy); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      padding: 7px 10px;
-      cursor: pointer;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: var(--navy);
-      color: var(--white);
-      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.18);
-    }
-    .btn-primary:hover { background: var(--navy-2); }
-    .btn-emerald {
-      background: var(--emerald);
-      color: var(--white);
-    }
-    .btn-emerald:hover { background: #047857; }
-    .btn-outline {
-      background: var(--white);
-      color: var(--navy);
-      border-color: var(--slate-300);
-    }
-    .btn-outline:hover { border-color: var(--navy); background: var(--slate-100); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
-    .btn-sm { padding: 8px 13px; font-size: 13px; }
-    .btn-lg { padding: 13px 22px; font-size: 15px; }
-
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at 85% 15%, rgba(5, 150, 105, 0.16), transparent 40%),
-                  linear-gradient(180deg, #0b1f3a 0%, #102a4d 100%);
-      color: var(--white);
-      padding: 68px 0 58px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(5, 150, 105, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #a7f3d0;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(32px, 4.4vw, 48px);
-      line-height: 1.1;
-      letter-spacing: -0.028em;
-      font-weight: 800;
-    }
-    .hero p.lead {
-      margin: 0 0 28px;
-      font-size: 17px;
-      line-height: 1.62;
-      color: #cbd5e1;
-      max-width: 580px;
-    }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-    .hero-note { font-size: 12.5px; color: #94a3b8; }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-    .hero-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-    .hero-card-title { font-size: 13px; font-weight: 700; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.04em; }
-    .sample-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .mini-kpis {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .mini-kpi {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px;
-      padding: 14px;
-    }
-    .mini-kpi .v { font-size: 24px; font-weight: 800; color: var(--white); line-height: 1.15; }
-    .mini-kpi .v.red { color: #fca5a5; }
-    .mini-kpi .v.amber { color: #fcd34d; }
-    .mini-kpi .v.green { color: #6ee7b7; }
-    .mini-kpi .k { font-size: 12px; color: #94a3b8; margin-top: 4px; }
-    .mini-rows { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px; display: grid; gap: 9px; }
-    .mini-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: #cbd5e1;
-      gap: 8px;
-    }
-    .mini-row .band {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      color: #fff;
-    }
-    .band-g { background: #dc2626; }
-    .band-f { background: #ea580c; }
-    .band-e { background: #d97706; }
-    .band-d { background: #ca8a04; }
-    .band-c { background: #16a34a; }
-    .band-b { background: #059669; }
-    .band-a { background: #047857; }
-
-    /* Trust strip */
-    .trust-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--slate-200);
-      padding: 18px 0;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      text-align: center;
-    }
-    .trust-item { font-size: 13px; font-weight: 700; color: var(--slate-700); display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
-
-    /* Sections */
-    section.block { padding: 72px 0; }
-    section.block.alt { background: var(--white); border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
-    .sec-head { max-width: 720px; margin-bottom: 36px; }
-    .sec-head.center { margin: 0 auto 40px; text-align: center; }
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--emerald);
-      margin-bottom: 8px;
-    }
-    .sec-head h2 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 3.2vw, 35px);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-    }
-    .sec-head p { margin: 0; font-size: 16px; color: var(--slate-500); }
-
-    /* Regulation Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .pill-active { background: var(--emerald-bg); color: #065f46; border: 1px solid #a7f3d0; }
-    .pill-watch { background: var(--amber-bg); color: #92400e; border: 1px solid #fde68a; }
-    .pill-crit { background: var(--crimson-bg); color: #991b1b; border: 1px solid #fecaca; }
-    .pill-blue { background: var(--blue-bg); color: #1e40af; border: 1px solid #bfdbfe; }
-    .card h3 { margin: 0 0 10px; font-size: 18px; color: var(--navy); letter-spacing: -0.01em; }
-    .card p { margin: 0; font-size: 14.5px; color: var(--slate-700); }
-    .reg-footnote {
-      margin-top: 20px;
-      padding: 13px 16px;
-      background: var(--slate-100);
-      border-left: 3px solid var(--navy);
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
-      color: var(--slate-700);
-    }
-
-    /* Calculator */
-    .calc-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 26px; align-items: start; }
-    .field { margin-bottom: 18px; }
-    .field label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 7px;
-      gap: 10px;
-    }
-    .field label span.val { color: var(--emerald); font-size: 14px; }
-    .field input[type="number"], .field input[type="text"], .field input[type="email"], .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      font-size: 14.5px;
-      color: var(--slate-900);
-      background: var(--white);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.1);
-    }
-    .field input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--navy); cursor: pointer; }
-    .seg-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .seg-btn {
-      padding: 10px 12px;
-      border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--slate-700);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .seg-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .check-line { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--slate-700); margin-bottom: 12px; cursor: pointer; }
-    .check-line input { margin-top: 3px; accent-color: var(--navy); width: 16px; height: 16px; flex-shrink: 0; }
-
-    .result-panel {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .result-panel h3 { margin: 0 0 6px; font-size: 15px; color: #cbd5e1; font-weight: 600; }
-    .hero-figure { font-size: clamp(32px, 4vw, 44px); font-weight: 800; line-height: 1.1; color: #fca5a5; margin-bottom: 18px; }
-    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .res-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 13px 14px;
-    }
-    .res-box .rv { font-size: 20px; font-weight: 800; color: var(--white); }
-    .res-box .rk { font-size: 11.5px; color: #94a3b8; margin-top: 3px; }
-    .bars { display: grid; gap: 10px; margin: 18px 0; }
-    .bar-row { font-size: 12.5px; }
-    .bar-top { display: flex; justify-content: space-between; margin-bottom: 4px; color: #cbd5e1; }
-    .bar-track { height: 9px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .formula-box {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 11px 12px;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    /* Sample Triage Table */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--slate-300);
-      background: var(--white);
-      color: var(--slate-700);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .search-export { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .search-export input {
-      padding: 8px 12px;
-      border: 1px solid var(--slate-300);
-      border-radius: 8px;
-      font-size: 13.5px;
-      min-width: 220px;
-      background: var(--white);
-    }
-    .table-wrap {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    thead th {
-      background: var(--slate-100);
-      color: var(--slate-700);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      text-align: left;
-      padding: 13px 14px;
-      border-bottom: 1px solid var(--slate-200);
-      white-space: nowrap;
-    }
-    tbody td {
-      padding: 13px 14px;
-      border-bottom: 1px solid var(--slate-200);
-      font-size: 13.5px;
-      color: var(--slate-700);
-      vertical-align: middle;
-    }
-    tbody tr { cursor: pointer; transition: background 0.12s ease; }
-    tbody tr:hover { background: #f1f5f9; }
-    tbody tr:last-child td { border-bottom: none; }
-    .band-badge {
-      display: inline-block;
-      width: 28px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 0;
-      border-radius: 6px;
-      color: #fff;
-    }
-    .status-note { margin-top: 10px; font-size: 12.5px; color: var(--slate-500); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-    /* Steps */
-    .step-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--emerald);
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-
-    /* Pricing */
-    .currency-toggle {
-      display: inline-flex;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      border-radius: 999px;
-      padding: 4px;
-      margin-top: 18px;
-    }
-    .curr-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--slate-700);
-      cursor: pointer;
-    }
-    .curr-btn.active { background: var(--navy); color: var(--white); }
-    .pricing-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .pricing-card.featured {
-      border: 2px solid var(--navy);
-      box-shadow: var(--shadow);
-      transform: translateY(-4px);
-    }
-    .featured-tag {
-      position: absolute;
-      top: -12px;
-      left: 24px;
-      background: var(--emerald);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .price-main { font-size: 38px; font-weight: 800; color: var(--navy); line-height: 1.1; margin: 14px 0 4px; }
-    .price-sub { font-size: 13px; color: var(--slate-500); margin-bottom: 18px; }
-    .feat-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; font-size: 14px; color: var(--slate-700); flex: 1; }
-    .feat-list li { display: flex; gap: 9px; align-items: flex-start; }
-    .check-ico { color: var(--emerald); font-weight: 900; flex-shrink: 0; }
-
-    /* Comparison table */
-    .comp-table td.hl, .comp-table th.hl { background: #ecfdf5; color: #064e3b; font-weight: 700; }
-
-    /* Contact / Intake */
-    .intake-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: start; }
-    .contact-card { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 28px; }
-    .contact-card h3 { margin: 0 0 12px; font-size: 21px; }
-    .contact-card p { margin: 0 0 22px; color: #cbd5e1; font-size: 14.5px; }
-    .c-meta { display: grid; gap: 14px; font-size: 14px; }
-    .c-meta div strong { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 2px; }
-    .c-meta a { color: #6ee7b7; font-weight: 700; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .brief-output {
-      margin-top: 18px;
-      padding: 18px;
-      background: var(--emerald-bg);
-      border: 1px solid #6ee7b7;
-      border-radius: 10px;
-      display: none;
-    }
-    .brief-output pre {
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 12.5px;
-      background: var(--white);
-      border: 1px solid #a7f3d0;
-      border-radius: 7px;
-      padding: 12px;
-      margin: 10px 0 12px;
-      color: var(--slate-900);
-    }
-    .brief-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .err-msg { color: var(--crimson); font-size: 13px; font-weight: 600; margin-top: 6px; display: none; }
-
-    /* FAQ */
-    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
-    .faq-item {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 11px;
-      overflow: hidden;
-    }
-    .faq-q {
-      width: 100%;
-      background: transparent;
-      border: none;
-      text-align: left;
-      padding: 18px 20px;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--navy);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-    }
-    .faq-a {
-      padding: 0 20px 18px;
-      font-size: 14.5px;
-      color: var(--slate-700);
-      display: none;
-      line-height: 1.62;
-    }
-    .faq-item.open .faq-a { display: block; }
-    .faq-item.open .faq-plus { transform: rotate(45deg); }
-    .faq-plus { font-size: 20px; color: var(--emerald); transition: transform 0.15s ease; flex-shrink: 0; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 31, 58, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--white);
-      border-radius: 16px;
-      max-width: 560px;
-      width: 100%;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-    .modal-close {
-      background: var(--slate-100);
-      border: none;
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--slate-700);
-    }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
-    .m-kv { background: var(--bg); border: 1px solid var(--slate-200); border-radius: 9px; padding: 11px 13px; }
-    .m-kv span { display: block; font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--slate-500); margin-bottom: 2px; }
-    .m-kv strong { font-size: 14.5px; color: var(--navy); }
-
-    /* Footer */
-    footer {
-      background: #071526;
-      color: #cbd5e1;
-      padding: 46px 0 32px;
-      font-size: 13.5px;
-    }
-    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; margin-bottom: 28px; }
-    footer h4 { margin: 0 0 12px; color: #fff; font-size: 14px; }
-    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-    footer a:hover { color: #6ee7b7; }
-    .foot-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 20px;
-      font-size: 12.5px;
-      color: #94a3b8;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--navy);
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 200;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid, .calc-grid, .intake-grid, .foot-grid { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .pricing-card.featured { transform: none; }
-      .trust-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: var(--white);
-        padding: 18px 24px;
-        border-bottom: 1px solid var(--slate-200);
-        box-shadow: var(--shadow);
-      }
-      .menu-toggle { display: inline-flex; }
-    }
-    @media (max-width: 600px) {
-      .row-2, .res-grid, .mini-kpis, .seg-group, .modal-grid { grid-template-columns: 1fr; }
-      section.block { padding: 52px 0; }
-      .hero { padding: 48px 0 42px; }
-      .trust-grid { grid-template-columns: 1fr; text-align: left; }
-      .trust-item { justify-content: flex-start; }
-    }
-  </style>
-<!-- Theme: Midnight Teal & Soft Pearl -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style id="theme-override">
-  :root {
-    --navy: #072a2e;
-    --navy-2: #0c3c42;
-    --slate-900: #0c2024;
-    --slate-700: #2f4b50;
-    --slate-500: #587074;
-    --slate-300: #c9d2d0;
-    --slate-200: #dcd8d0;
-    --slate-100: #ebe8e1;
-    --bg: #f4f2ee;
-    --white: #faf9f6;
-    --emerald: #0f766e;
-    --emerald-bg: #e6f4f1;
-    --blue: #0e5a63;
-    --blue-bg: #e8f3f4;
-    --shadow-sm: 0 1px 3px rgba(7, 42, 46, 0.06), 0 1px 2px rgba(7, 42, 46, 0.04);
-    --shadow: 0 12px 32px rgba(7, 42, 46, 0.10);
-    --shadow-lg: 0 24px 60px rgba(4, 26, 29, 0.24);
-    --font: "Plus Jakarta Sans", "Segoe UI Variable Text", "Calibri", system-ui, sans-serif;
-    --font-display: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
+  <meta property="og:url" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/">
+  <meta property="og:image" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/og-image.png">
+  <meta property="og:image:alt" content="UK MEESRadar commercial EPC and MEES portfolio risk intelligence overview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UK MEESRadar — Commercial EPC &amp; MEES Portfolio Risk Intelligence">
+  <meta name="twitter:description" content="Fixed-fee Excel &amp; PDF MEES risk triage packs for England &amp; Wales commercial portfolios.">
+  <meta name="twitter:image" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/og-image.png">
+  <link rel="canonical" href="https://priyanshuukesharii13-alt.github.io/uk-meesradar/">
+  <meta name="theme-color" content="#072a2e">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "UK MEESRadar",
+    "url": "https://priyanshuukesharii13-alt.github.io/uk-meesradar/",
+    "description": "Independent public-data commercial EPC and MEES compliance triage service for England and Wales non-domestic property portfolios.",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "England and Wales"
+    },
+    "email": "priyanshuukesharii13@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Priyanshu Keshari"
+    },
+    "priceRange": "£499 - £750"
   }
-
-  /* Typography upgrade */
-  body {
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--slate-900);
-  }
-  .brand,
-  .hero h1,
-  .sec-head h2,
-  .card h3,
-  .contact-card h3,
-  .modal h3,
-  footer h4 {
-    font-family: var(--font-display);
-  }
-  .brand {
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    color: var(--navy);
-  }
-  .hero h1 {
-    font-weight: 700;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
-  }
-  .sec-head h2 {
-    font-weight: 700;
-    line-height: 1.24;
-    letter-spacing: -0.015em;
-  }
-  .card h3,
-  .contact-card h3,
-  .modal h3 {
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .num, .price-main, .hero-figure, .mini-kpi .v, .res-box .rv {
-    font-family: var(--font);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Deep Midnight Teal & Soft Pearl surfaces */
-  .site-header {
-    background: rgba(244, 242, 238, 0.92);
-    border-bottom-color: var(--slate-200);
-  }
-  .nav-links.open {
-    background: var(--white);
-    border-bottom-color: var(--slate-200);
-  }
-  .brand-mark {
-    background: var(--navy);
-  }
-  .brand-mark circle {
-    fill: #2dd4bf;
-  }
-  .hero {
-    background:
-      radial-gradient(circle at 86% 18%, rgba(45, 212, 191, 0.16), transparent 42%),
-      radial-gradient(circle at 12% 85%, rgba(15, 118, 110, 0.22), transparent 46%),
-      linear-gradient(155deg, #041d20 0%, #072a2e 54%, #0e4147 100%);
-    color: #f4f2ee;
-  }
-  .hero p.lead {
-    color: #c7d9da;
-  }
-  .hero-note {
-    color: #93b3b5;
-  }
-  .eyebrow {
-    background: rgba(45, 212, 191, 0.13);
-    border-color: rgba(94, 234, 212, 0.36);
-    color: #99f6e4;
-  }
-  .hero-card {
-    background: rgba(244, 242, 238, 0.06);
-    border-color: rgba(244, 242, 238, 0.14);
-  }
-  .hero-card-title {
-    color: #e6eeed;
-  }
-  .mini-kpi {
-    background: rgba(4, 26, 29, 0.52);
-    border-color: rgba(244, 242, 238, 0.10);
-  }
-  .mini-kpi .v.green {
-    color: #5eead4;
-  }
-  .mini-kpi .k {
-    color: #9fbcbd;
-  }
-  .mini-row {
-    color: #d4e3e3;
-  }
-
-  .trust-strip,
-  section.block.alt {
-    background: var(--white);
-    border-color: var(--slate-200);
-  }
-  .card,
-  .table-wrap,
-  .faq-item,
-  .modal {
-    background: #ffffff;
-    border-color: var(--slate-200);
-  }
-  thead th {
-    background: var(--slate-100);
-    color: var(--navy);
-  }
-  tbody tr:hover {
-    background: #edf3f2;
-  }
-  .comp-table td.hl,
-  .comp-table th.hl {
-    background: #e6f4f1;
-    color: #07383c;
-  }
-  .reg-footnote {
-    background: var(--slate-100);
-    border-left-color: var(--navy);
-  }
-
-  /* Buttons & interactive states */
-  .btn-primary {
-    background: var(--navy);
-    color: #f4f2ee;
-    box-shadow: 0 4px 14px rgba(7, 42, 46, 0.22);
-  }
-  .btn-primary:hover {
-    background: var(--navy-2);
-  }
-  .btn-emerald {
-    background: #0f766e;
-    color: #f4f2ee;
-  }
-  .btn-emerald:hover {
-    background: #115e59;
-  }
-  .btn-outline {
-    background: #ffffff;
-    color: var(--navy);
-    border-color: var(--slate-300);
-  }
-  .btn-outline:hover {
-    border-color: var(--navy);
-    background: var(--slate-100);
-  }
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus {
-    border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(7, 42, 46, 0.14);
-  }
-  .seg-btn.active,
-  .chip.active,
-  .curr-btn.active {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #f4f2ee;
-  }
-  .featured-tag {
-    background: #0f766e;
-    color: #f4f2ee;
-  }
-  .pill-active {
-    background: #e6f4f1;
-    color: #0f514b;
-    border-color: #99d6cd;
-  }
-
-  /* Dark Midnight Teal panels */
-  .result-panel,
-  .contact-card {
-    background: linear-gradient(160deg, #072a2e 0%, #0b393e 100%);
-    color: #f4f2ee;
-  }
-  .result-panel h3,
-  .contact-card p,
-  .bar-top {
-    color: #c7d9da;
-  }
-  .res-box {
-    background: rgba(244, 242, 238, 0.06);
-    border-color: rgba(244, 242, 238, 0.12);
-  }
-  .res-box .rk,
-  .c-meta div strong {
-    color: #99b8ba;
-  }
-  .formula-box {
-    background: rgba(4, 26, 29, 0.52);
-    border-color: rgba(244, 242, 238, 0.12);
-    color: #d4e3e3;
-  }
-  #barAudit {
-    background: #2dd4bf !important;
-  }
-  .c-meta a,
-  footer a[href^="mailto:"],
-  footer a:hover {
-    color: #5eead4 !important;
-  }
-  .brief-output {
-    background: #e6f4f1;
-    border-color: #5eead4;
-  }
-  .brief-output > strong {
-    color: #0f514b !important;
-  }
-  .brief-output pre {
-    background: #faf9f6;
-    border-color: #99d6cd;
-  }
-  .modal-backdrop {
-    background: rgba(4, 26, 29, 0.64);
-  }
-  .toast {
-    background: var(--navy);
-    color: #f4f2ee;
-  }
-
-  /* Footer */
-  footer {
-    background: #041a1d;
-    color: #c7d9da;
-  }
-  footer p,
-  .foot-bottom {
-    color: #93b3b5 !important;
-  }
-</style>
-<!-- /Theme -->
-<!-- MetaPack -->
-<meta name="theme-color" content="#072a2e">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="manifest" href="site.webmanifest">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UK MEESRadar — Commercial EPC &amp; MEES Portfolio Risk Triage">
-<meta name="twitter:description" content="Fixed-fee Excel &amp; PDF compliance triage packs for England &amp; Wales commercial portfolios.">
-<meta property="og:image" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/og-image.png">
-<meta name="twitter:image" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/og-image.png">
-<link rel="canonical" href="https://priyanshuukesharii13-alt.github.io/uk-meesradar/">
-<meta property="og:url" content="https://priyanshuukesharii13-alt.github.io/uk-meesradar/">
-<!-- /MetaPack -->
+  </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <header class="site-header">
   <div class="container nav-wrap">
@@ -1005,71 +49,72 @@
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
           <path d="M4 19V5h8v14M12 9h8v10M2 19h20" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="16" cy="5.5" r="2.5" fill="#10b981"/>
+          <circle cx="16" cy="5.5" r="2.5" fill="#2dd4bf"/>
         </svg>
       </span>
-      UK MEES<span class="accent">Radar</span>
+      <span>UK MEES<span class="accent">Radar</span></span>
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
       <a href="#regulations">Regulations</a>
-      <a href="#calculator">Risk Calculator</a>
-      <a href="#sample">Sample Triage</a>
-      <a href="#workflow">Workflow</a>
+      <a href="#calculator">Reg. 41 Calculator</a>
+      <a href="#sample">Portfolio Intelligence</a>
+      <a href="#reports">Reports</a>
       <a href="#pricing">Pricing</a>
+      <a href="#methodology">Methodology</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <div class="nav-actions">
-      <a href="#contact" class="btn btn-primary btn-sm">Request Pilot Audit</a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">Menu</button>
+      <a href="#contact" class="btn btn-primary btn-sm">Request Pilot Brief</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">Menu</button>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main-content">
   <!-- Hero -->
-  <section class="hero">
+  <section id="top" class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">England &amp; Wales &middot; Non-Domestic PRS &middot; Reg. 2015</div>
-        <h1>Audit Commercial EPC &amp; MEES Risk Before the Next Lease Event.</h1>
-        <p class="lead">Fixed-fee compliance triage workbooks for UK commercial surveyors, landlords, and asset managers. We cross-check public EPC register data, Rateable Value penalty ceilings, and renewal timelines—delivered as board-ready Excel &amp; PDF packs in 48 hours.</p>
+        <div class="eyebrow">England &amp; Wales &middot; Non-Domestic PRS &middot; SI 2015/962 &amp; 2026 Policy Update</div>
+        <h1>Commercial EPC &amp; MEES Portfolio Risk Intelligence.</h1>
+        <p class="lead">Fixed-fee compliance triage workbooks for UK commercial surveyors, landlords, and asset managers. We reconcile public EPC register lodgements, expiry timelines, Rateable Value penalty ceilings, and evidence gaps—delivered as structured Excel &amp; PDF packs in 48–72 hours.</p>
         <div class="hero-cta">
-          <a href="#calculator" class="btn btn-emerald btn-lg">Run Penalty Calculator</a>
-          <a href="#contact" class="btn btn-ghost btn-lg">Book &pound;499 Pilot (50 Units)</a>
+          <a href="#calculator" class="btn btn-emerald btn-lg">Open Reg. 41 Calculator</a>
+          <a href="#sample" class="btn btn-ghost btn-lg">Explore Sample Workspace</a>
         </div>
-        <div class="hero-note">Zero SaaS subscription. No confidential rent rolls required. Public-record screening delivered by Priyanshu Keshari (UK MEESRadar).</div>
+        <div class="hero-note">Independent screening service by Priyanshu Keshari (Sole Proprietor). Not affiliated with GOV.UK, DESNZ, or VOA. No confidential rent rolls required.</div>
       </div>
 
-      <aside class="hero-card" aria-label="Illustrative portfolio summary preview">
+      <aside class="hero-card" aria-label="Illustrative 12-asset portfolio snapshot">
         <div class="hero-card-head">
           <span class="hero-card-title">Portfolio Triage Snapshot</span>
-          <span class="sample-tag">Illustrative Demo</span>
+          <span class="sample-tag">Illustrative Demo (12 Units)</span>
         </div>
         <div class="mini-kpis">
           <div class="mini-kpi">
-            <div class="v red num">3 / 10</div>
+            <div class="v red num" id="heroFgCount">3 / 12</div>
             <div class="k">Band F/G Flagged</div>
           </div>
           <div class="mini-kpi">
-            <div class="v amber num">4 / 10</div>
-            <div class="k">Band D/E Watchlist</div>
+            <div class="v amber num" id="heroWatchCount">4 / 12</div>
+            <div class="k">&gt;1,000 m&sup2; 2031 Watch</div>
           </div>
           <div class="mini-kpi">
-            <div class="v num">&pound;197k</div>
-            <div class="k">Illustrative Reg. 41 Cap</div>
+            <div class="v num" id="heroCeiling">&pound;144,800</div>
+            <div class="k">Illustrative Reg. 41 Ceiling</div>
           </div>
           <div class="mini-kpi">
-            <div class="v green num">48 hrs</div>
+            <div class="v green num">48–72h</div>
             <div class="k">Target Pack Delivery</div>
           </div>
         </div>
         <div class="mini-rows">
-          <div class="mini-row"><span>Example House, London WC1</span><span class="band band-g">G</span></div>
-          <div class="mini-row"><span>Unit 4B Park, Birmingham B7</span><span class="band band-f">F</span></div>
-          <div class="mini-row"><span>Arndale Terrace, Manchester M1</span><span class="band band-e">E</span></div>
-          <div class="mini-row"><span>Dockside Hub, Leeds LS10</span><span class="band band-c">C</span></div>
+          <div class="mini-row"><span>Example House, London WC1V (1,420 m&sup2;)</span><span class="band band-g">G</span></div>
+          <div class="mini-row"><span>Unit 4B Northgate, Birmingham B7 (2,150 m&sup2;)</span><span class="band band-f">F</span></div>
+          <div class="mini-row"><span>Unit 9 Steelworks, Sheffield S9 (1,640 m&sup2;)</span><span class="band band-missing">Missing</span></div>
+          <div class="mini-row"><span>Tyne Business Pavilion, NE1 (2,240 m&sup2;)</span><span class="band band-b">B</span></div>
         </div>
       </aside>
     </div>
@@ -1078,243 +123,464 @@
   <!-- Trust strip -->
   <div class="trust-strip">
     <div class="container trust-grid">
-      <div class="trust-item"><span class="dot"></span>One-Off Fixed Pricing (No Lock-In)</div>
-      <div class="trust-item"><span class="dot"></span>Public EPC + VOA Register Sources</div>
-      <div class="trust-item"><span class="dot"></span>Excel Workbook + Executive PDF</div>
+      <div class="trust-item"><span class="dot"></span>Fixed-Fee Packs (No Subscriptions)</div>
+      <div class="trust-item"><span class="dot"></span>Law vs Policy Clearly Separated</div>
+      <div class="trust-item"><span class="dot"></span>Excel + PDF + CSV Deliverables</div>
       <div class="trust-item"><span class="dot"></span>England &amp; Wales Commercial Focus</div>
     </div>
   </div>
 
-  <!-- Regulations -->
+  <!-- Phase 2: Regulations -->
   <section id="regulations" class="block alt">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Regulatory Baseline</div>
-        <h2>Know What Is Law Today—and What to Watch Tomorrow</h2>
-        <p>Asset managers rely on clear separation between active statutory obligations under the Energy Efficiency (Private Rented Property) (England and Wales) Regulations 2015 and proposed future uplifts.</p>
+        <div class="sec-kicker">Verified Regulatory Baseline (Checked 29 Dec 2026)</div>
+        <h2>Distinguish Active Law from Government Policy Intentions</h2>
+        <p>Commercial landlords and surveyors must separate binding statutory obligations today from the 18 June 2026 DESNZ interim consultation response and the Energy Independence Bill [2026–27].</p>
       </div>
+
       <div class="grid-3">
         <article class="card">
-          <span class="pill pill-active">In Force &middot; 1 Apr 2018</span>
-          <h3>Minimum Band E on New Leases</h3>
-          <p>Granting a new commercial tenancy or lease renewal on an England &amp; Wales property rated <strong>F or G</strong> is restricted unless a valid exemption is registered on the PRS Exemptions Register.</p>
+          <span class="pill pill-active">Category A &middot; Law Currently in Force</span>
+          <h3>Minimum Band E (SI 2015/962)</h3>
+          <p>Across England &amp; Wales non-domestic private rented properties, granting a new lease (since <strong>1 April 2018</strong>) or continuing to let an existing lease (since <strong>1 April 2023</strong>) with an EPC rating of <strong>F or G</strong> is unlawful unless a valid exemption is registered on the PRS Exemptions Register.</p>
+          <ul class="reg-list">
+            <li><strong>Existing Exemptions (Regs 28–33):</strong> 7-year payback test, all relevant improvements made, wall insulation, third-party consent, &gt;5% devaluation (RICS valuer), and 6-month new-landlord temporary exemption (5-year validity for standard exemptions; personal to landlord).</li>
+            <li><strong>Commercial EPC Validity:</strong> Valid for <strong>10 years</strong> (EPB Regs 2012). Failing to make an EPC available on sale/let carries separate penalties (£500–£5,000).</li>
+          </ul>
         </article>
+
         <article class="card">
-          <span class="pill pill-crit">In Force &middot; 1 Apr 2023</span>
-          <h3>All Existing Commercial Leases</h3>
-          <p>The Band E threshold extended to <strong>continuing to let</strong> existing non-domestic leases. Legacy holdings with expired EPCs or unverified exemptions remain exposed to Regulation 41 enforcement notices.</p>
+          <span class="pill pill-watch">Category B &middot; Policy Intention (18 Jun 2026)</span>
+          <h3>2031 EPC B Intent (&gt; 1,000 m&sup2;) &amp; 2027 C Dropped</h3>
+          <p>In its <strong>18 June 2026 interim response</strong>, DESNZ set out a targeted trajectory rather than a blanket uplift. These intentions are <strong>not yet law</strong> and depend on Parliamentary passage of secondary legislation:</p>
+          <ul class="reg-list">
+            <li><strong>Buildings &gt; 1,000 m&sup2;:</strong> Proposed <strong>EPC Band B</strong> requirement from <strong>2031</strong>, where cost-effective.</li>
+            <li><strong>Buildings &le; 1,000 m&sup2;:</strong> Government intends for smaller properties to <strong>retain EPC Band E</strong>.</li>
+            <li><strong>2027 EPC C Cancelled:</strong> The previously consulted 2027 EPC C interim milestone has been dropped.</li>
+            <li><strong>Flexibility Retained:</strong> Existing exemptions and the <strong>7-year payback test</strong> are intended to remain.</li>
+          </ul>
         </article>
+
         <article class="card">
-          <span class="pill pill-watch">Policy Review &middot; Planning</span>
-          <h3>Future Band C / B Proposals</h3>
-          <p>UK government consultations have explored tightening commercial minimums toward Bands <strong>C and B</strong> over coming cycles. Exact implementation dates remain subject to final statutory confirmation—most teams model Bands D/E early for CapEx planning.</p>
+          <span class="pill pill-blue">Category C &middot; Proposed Legislation (4 Nov 2026)</span>
+          <h3>Energy Independence Bill [2026–27]</h3>
+          <p>Introduced to the House of Commons on <strong>4 November 2026</strong> (Second Reading 3 December 2026; currently at <strong>Public Bill Committee Stage</strong>, expected report by 4 March 2027). It amends the Energy Act 2011 to strengthen enforcement powers, not to set new EPC targets:</p>
+          <ul class="reg-list">
+            <li>Clear statutory <strong>inspection powers</strong> for enforcement authorities.</li>
+            <li>Powers to establish a <strong>national compliance database</strong>.</li>
+            <li>Improved <strong>data-sharing</strong> and mandatory authority enforcement reporting.</li>
+            <li>Widened scope of bodies eligible to enforce MEES.</li>
+          </ul>
         </article>
       </div>
+
+      <div class="grid-2 reg-matrix">
+        <article class="card">
+          <span class="pill pill-slate">Category D &amp; E &middot; Uncommenced &amp; Unverified Scope</span>
+          <h3>Enacted-Uncommenced &amp; Case-Specific Verification</h3>
+          <ul class="reg-list">
+            <li><strong>Category D (Enacted Not Yet Commenced):</strong> As of 29 December 2026, no uncommenced enacted non-domestic MEES standard uplifts are on the statute book (2031 EPC B awaits secondary legislation; the Energy Independence Bill awaits Royal Assent).</li>
+            <li><strong>Category E (Unverified / Case-Specific):</strong> Exact 2031 commencement date, multi-let 1,000 m&sup2; measurement rules, excluded lease types (&le;6 months or &gt;99 years), and actual local authority enforcement discretion require formal legal/surveyor verification.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-crit">Critical Distinction &middot; EPC Expiry vs Legal Breach</span>
+          <h3>An Expired EPC Does Not Automatically Prove a MEES Breach</h3>
+          <p>A 10-year commercial EPC expiring on public records does <strong>not</strong> by itself establish a Regulation 27 MEES offence. Enforcement liability depends on whether the building is currently let under a qualifying tenancy, whether an EPC is legally required at that point, what rating applies, and whether a valid exemption exists. Expired EPCs are flagged for re-assessment review, not automatically classed as confirmed breaches.</p>
+        </article>
+      </div>
+
       <div class="reg-footnote">
-        <strong>Jurisdiction &amp; Scope Note:</strong> Applies to non-domestic private rented properties in <strong>England &amp; Wales</strong> only (Scotland and Northern Ireland use separate energy performance regimes). MEESRadar provides public-data compliance triage, not formal legal advice or accredited EPC lodgement.
+        <strong>Official Primary Sources (Verified 29 Dec 2026):</strong>
+        <a href="https://www.gov.uk/government/consultations/non-domestic-private-rented-sector-minimum-energy-efficiency-standards-epc-b-implementation/outcome/minimum-energy-efficiency-standards-mees-in-the-non-domestic-private-rented-sector-interim-response" target="_blank" rel="noopener noreferrer">DESNZ 2026 Interim Response (18 Jun 2026)</a> &middot;
+        <a href="https://www.gov.uk/government/publications/energy-independence-bill-factsheets/non-domestic-private-rental-sector-minimum-energy-efficiency-standards-enforcement" target="_blank" rel="noopener noreferrer">Energy Independence Bill Enforcement Factsheet (4 Nov 2026)</a> &middot;
+        <a href="https://www.gov.uk/energy-performance-certificate-commercial-property" target="_blank" rel="noopener noreferrer">GOV.UK Commercial EPC Guidance</a> &middot;
+        <a href="https://www.legislation.gov.uk/uksi/2015/962/contents" target="_blank" rel="noopener noreferrer">SI 2015/962 (Legislation.gov.uk)</a>.
       </div>
     </div>
   </section>
 
-  <!-- Penalty Calculator -->
+  <!-- Phase 3: Advanced Regulation 41 Calculator -->
   <section id="calculator" class="block">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Interactive Exposure Model</div>
-        <h2>Regulation 41 Penalty &amp; Watchlist Exposure Calculator</h2>
-        <p>Model maximum statutory financial penalty ceilings based on Rateable Value (RV) under the England &amp; Wales non-domestic MEES regulations, plus optional planning allowances for Band D/E assets.</p>
+        <div class="sec-kicker">Statutory Ceiling Model &middot; SI 2015/962 Reg. 41</div>
+        <h2>Regulation 41 Penalty Exposure Calculator</h2>
+        <p>Model statutory maximum financial penalty ceilings based on Rateable Value (RV) for individual properties or multi-property schedules with distinct RVs. Outputs represent <strong>maximum legal ceilings</strong>, never confirmed actual fines.</p>
+      </div>
+
+      <div class="calc-mode-tabs" role="tablist" aria-label="Calculator input mode">
+        <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-calc-mode="homogeneous">Single / Scenario Model</button>
+        <button type="button" class="mode-btn" role="tab" aria-selected="false" data-calc-mode="heterogeneous">Multi-Property Schedule (Individual RVs)</button>
       </div>
 
       <div class="calc-grid">
         <div class="card">
-          <div class="field">
-            <label for="rvInput">Average Rateable Value per Unit (&pound;) <span class="val num" id="rvLabel">&pound;250,000</span></label>
-            <input type="number" id="rvInput" min="10000" max="2000000" step="5000" value="250000">
-            <input type="range" id="rvRange" min="10000" max="1500000" step="10000" value="250000">
-          </div>
-
-          <div class="field">
-            <label for="fgInput">Non-Compliant Units (Band F/G) <span class="val num" id="fgLabel">4 units</span></label>
-            <input type="number" id="fgInput" min="0" max="100" step="1" value="4">
-            <input type="range" id="fgRange" min="0" max="40" step="1" value="4">
-          </div>
-
-          <div class="field">
-            <label>Breach Duration Tier (Reg. 41)</label>
-            <div class="seg-group" role="group" aria-label="Breach duration tier">
-              <button type="button" class="seg-btn" id="tierShort" data-tier="short">&lt; 3 Months (10% RV)</button>
-              <button type="button" class="seg-btn active" id="tierLong" data-tier="long">3+ Months (20% RV)</button>
+          <div id="calcHomoPane">
+            <div class="field">
+              <label for="rvInput">Property Rateable Value (&pound;) <span class="val num" id="rvLabel">&pound;250,000</span></label>
+              <input type="number" id="rvInput" min="0" max="100000000" step="1000" value="250000">
+              <input type="range" id="rvRange" min="0" max="1500000" step="5000" value="250000" aria-label="Rateable Value slider">
             </div>
+
+            <div class="field">
+              <label for="fgInput">Affected Non-Compliant Properties (Band F/G) <span class="val num" id="fgLabel">3 units</span></label>
+              <input type="number" id="fgInput" min="0" max="1000" step="1" value="3">
+              <input type="range" id="fgRange" min="0" max="40" step="1" value="3" aria-label="Affected units slider">
+            </div>
+
+            <div class="field">
+              <label id="tierGroupLbl">Breach Duration Selection (Reg. 41)</label>
+              <div class="seg-group" role="group" aria-labelledby="tierGroupLbl">
+                <button type="button" class="seg-btn" id="tierShort" data-tier="short" aria-pressed="false">&lt; 3 Months (Reg 41(2))</button>
+                <button type="button" class="seg-btn active" id="tierLong" data-tier="long" aria-pressed="true">3+ Months (Reg 41(3))</button>
+              </div>
+            </div>
+
+            <label class="check-line">
+              <input type="checkbox" id="exemptionCheck">
+              <span>Include <strong>Reg 36(2) false/misleading exemption filing</strong> ceiling (up to &pound;5,000 per breach + publication penalty).</span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="complianceNoticeCheck">
+              <span>Include <strong>Reg 37(4)(a) compliance notice non-compliance</strong> ceiling (up to &pound;5,000 per breach + publication penalty).</span>
+            </label>
           </div>
 
-          <label class="check-line">
-            <input type="checkbox" id="exemptionCheck">
-            <span>Include <strong>false/misleading exemption filing</strong> ceiling (&pound;5,000 max per flagged unit).</span>
-          </label>
-
-          <hr style="border:none;border-top:1px solid var(--slate-200);margin:18px 0;">
-
-          <div class="field">
-            <label for="deInput">Band D/E Watchlist Units (Scenario Planning) <span class="val num" id="deLabel">6 units</span></label>
-            <input type="number" id="deInput" min="0" max="200" step="1" value="6">
+          <div id="calcMultiPane" style="display:none;">
+            <p style="font-size:13px;color:var(--slate-700);margin:0 0 12px;">Enter individual properties with different Rateable Values and breach durations. Thresholds (&pound;5k/&pound;10k) and caps (&pound;50k/&pound;150k) are applied individually per property.</p>
+            <div class="multi-prop-list" id="multiPropList"></div>
+            <button type="button" class="btn btn-outline btn-sm" id="addMultiPropBtn">+ Add Property Row</button>
           </div>
 
-          <div class="field" style="margin-bottom:0;">
-            <label for="capexInput">Assumed Upgrade Allowance per D/E Unit (&pound;) <span class="val num" id="capexLabel">&pound;25,000</span></label>
-            <input type="number" id="capexInput" min="0" max="250000" step="1000" value="25000">
-          </div>
+          <div id="calcErrorBox" class="calc-alert" role="alert"></div>
         </div>
 
         <div class="result-panel">
-          <h3>Total Maximum Statutory Exposure (Band F/G)</h3>
-          <div class="hero-figure num" id="totalPenalty">&pound;200,000</div>
+          <h3>Portfolio Aggregate Statutory Penalty Ceiling</h3>
+          <div class="hero-figure num" id="totalPenalty">&pound;150,000</div>
+          <div class="ceiling-disclaimer">Statutory maximum ceiling only (&ldquo;not exceeding&rdquo;) &mdash; NOT a confirmed or minimum penalty. Publication penalty also applies under Reg. 41.</div>
+
+          <div id="calcWarnBox" class="calc-alert" role="status"></div>
 
           <div class="res-grid">
             <div class="res-box">
               <div class="rv num" id="perUnitPenalty">&pound;50,000</div>
-              <div class="rk">Max Penalty / Unit</div>
+              <div class="rk">Individual Reg. 27 Ceiling / Unit</div>
             </div>
             <div class="res-box">
-              <div class="rv num" id="shortCompare">&pound;100,000</div>
-              <div class="rk">&lt; 3 Months Tier Total</div>
+              <div class="rv num" id="shortCompare">&pound;75,000</div>
+              <div class="rk">&lt; 3 Months Tier Aggregate</div>
             </div>
             <div class="res-box">
-              <div class="rv num" id="capexTotal">&pound;150,000</div>
-              <div class="rk">Illustrative D/E CapEx Plan</div>
+              <div class="rv num" id="ancillaryTotal">&pound;0</div>
+              <div class="rk">Reg. 41(4) Ancillary Ceiling</div>
             </div>
             <div class="res-box">
-              <div class="rv num" id="ratioDisplay">401x</div>
-              <div class="rk">Max Exposure vs &pound;499 Pilot</div>
+              <div class="rv" style="font-size:14px;font-weight:700;line-height:1.3;" id="clampingStatus">20% RV Band</div>
+              <div class="rk">Applicable Statutory Bound</div>
             </div>
           </div>
 
           <div class="bars">
             <div class="bar-row">
-              <div class="bar-top"><span>&lt; 3 Months Ceiling (10% RV, &pound;5k&ndash;&pound;50k)</span><span class="num" id="barShortLbl">&pound;100,000</span></div>
+              <div class="bar-top"><span>&lt; 3 Months Ceiling (Reg 41(2): 10% RV, &pound;5k&ndash;&pound;50k)</span><span class="num" id="barShortLbl">&pound;75,000</span></div>
               <div class="bar-track"><div class="bar-fill" id="barShort" style="width:50%;background:#fbbf24;"></div></div>
             </div>
             <div class="bar-row">
-              <div class="bar-top"><span>3+ Months Ceiling (20% RV, &pound;10k&ndash;&pound;150k)</span><span class="num" id="barLongLbl">&pound;200,000</span></div>
+              <div class="bar-top"><span>3+ Months Ceiling (Reg 41(3): 20% RV, &pound;10k&ndash;&pound;150k)</span><span class="num" id="barLongLbl">&pound;150,000</span></div>
               <div class="bar-track"><div class="bar-fill" id="barLong" style="width:100%;background:#f87171;"></div></div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-top"><span>Single Portfolio Pilot Audit (up to 50 units)</span><span class="num">&pound;499</span></div>
-              <div class="bar-track"><div class="bar-fill" id="barAudit" style="width:1%;background:#34d399;"></div></div>
             </div>
           </div>
 
-          <div class="formula-box" id="formulaNote">
-            Formula: min(&pound;150,000, max(&pound;10,000, 20% &times; &pound;250,000)) = &pound;50,000/unit &times; 4 units. Ceilings reflect Regulation 41 non-domestic maximums; actual local-authority penalties vary by case facts.
+          <div class="formula-box" id="formulaNote"></div>
+
+          <div class="formula-box" style="margin-bottom:16px;">
+            <strong>Statutory Methodology (SI 2015/962 Reg. 41):</strong><br>
+            &bull; <strong>Reg 41(2) (&lt;3 months):</strong> Not exceeding the greater of &pound;5,000 or 10% of RV, capped at &pound;50,000.<br>
+            &bull; <strong>Reg 41(3) (3+ months):</strong> Not exceeding the greater of &pound;10,000 or 20% of RV, capped at &pound;150,000.<br>
+            &bull; <strong>Reg 41(4) (Reg 36(2) / Reg 37):</strong> Up to &pound;5,000 for false/misleading exemption entries or compliance notice breach.<br>
+            &bull; <strong>Reg 41(5):</strong> RV refers to the local non-domestic rating list entry at service date. Local authorities retain full discretion below these ceilings.
           </div>
 
           <button type="button" class="btn btn-emerald btn-lg" id="attachCalcBtn" style="width:100%;">
-            Attach This Estimate to Pilot Request
+            Attach Exposure Summary to Pilot Request
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sample Triage Demo -->
+  <!-- Phases 4, 5, 6: Property Intelligence Workspace -->
   <section id="sample" class="block alt">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Deliverable Preview</div>
-        <h2>Interactive Sample Portfolio Triage Sheet</h2>
-        <p>Filter a representative 10-asset England &amp; Wales demo schedule, click any row to inspect the asset brief, or export the filtered CSV exactly like a working client tracker.</p>
+        <div class="sec-kicker">Interactive Demonstration Workspace</div>
+        <h2>Property Intelligence, EPC Timeline &amp; Evidence Tracking</h2>
+        <p>Inspect a 12-asset England &amp; Wales illustrative demo schedule across 14 intelligence attributes, an EPC monitoring timeline distinguishing expired certificates from legal breaches, and an evidence verification register.</p>
       </div>
 
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter sample portfolio">
-          <button type="button" class="chip active" data-filter="all">All (10)</button>
-          <button type="button" class="chip" data-filter="critical">Critical F/G (3)</button>
-          <button type="button" class="chip" data-filter="watchlist">Watchlist D/E (4)</button>
-          <button type="button" class="chip" data-filter="compliant">Compliant A&ndash;C (3)</button>
+      <div class="dash-tabs" role="tablist" aria-label="Intelligence workspace views">
+        <button type="button" class="dash-tab active" role="tab" id="tabBtnPortfolio" aria-selected="true" aria-controls="panelPortfolio">1. Portfolio Intelligence (14 Fields)</button>
+        <button type="button" class="dash-tab" role="tab" id="tabBtnTimeline" aria-selected="false" aria-controls="panelTimeline">2. EPC Expiry &amp; Monitoring Timeline</button>
+        <button type="button" class="dash-tab" role="tab" id="tabBtnEvidence" aria-selected="false" aria-controls="panelEvidence">3. Evidence Management Register</button>
+      </div>
+
+      <!-- Tab 1: Portfolio Intelligence -->
+      <div class="dash-panel active" id="panelPortfolio" role="tabpanel" aria-labelledby="tabBtnPortfolio">
+        <div class="kpi-strip">
+          <div class="kpi-card"><div class="kv num" id="kpiTotalAssets">12</div><div class="kl">Demo Properties</div></div>
+          <div class="kpi-card"><div class="kv num" style="color:var(--crimson);" id="kpiFgFlagged">3</div><div class="kl">Band F/G Flagged</div></div>
+          <div class="kpi-card"><div class="kv num" style="color:var(--amber);" id="kpiWatch2031">4</div><div class="kl">&gt;1,000 m&sup2; 2031 Watch</div></div>
+          <div class="kpi-card"><div class="kv num" id="kpiExpMissing">3</div><div class="kl">Expired / Missing EPC</div></div>
+          <div class="kpi-card"><div class="kv num" id="kpiTotalCeiling">&pound;144,800</div><div class="kl" id="kpiTotalRv">F/G 3+m Max Ceiling</div></div>
         </div>
-        <div class="search-export">
-          <input type="text" id="sampleSearch" placeholder="Search city, sector, ref...">
-          <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">Export Filtered CSV</button>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Portfolio quick filters">
+            <button type="button" class="chip active" data-filter="all">All (12)</button>
+            <button type="button" class="chip" data-filter="critical">Band F/G (3)</button>
+            <button type="button" class="chip" data-filter="watch2031">&gt;1,000 m&sup2; Below B</button>
+            <button type="button" class="chip" data-filter="expiry">Expired / Expiring / Missing</button>
+            <button type="button" class="chip" data-filter="compliant">Compliant A&ndash;C</button>
+          </div>
+          <div class="search-export">
+            <input type="text" id="sampleSearch" aria-label="Search demo properties" placeholder="Search ref, city, address...">
+            <select id="sectorFilter" aria-label="Filter by sector">
+              <option value="ALL">All Sectors</option>
+              <option value="Office">Office</option>
+              <option value="Industrial">Industrial</option>
+              <option value="Retail">Retail</option>
+              <option value="Logistics">Logistics</option>
+            </select>
+            <select id="verFilter" aria-label="Filter by verification status">
+              <option value="ALL">All Verification States</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="UNVERIFIED">UNVERIFIED</option>
+              <option value="MISSING">MISSING</option>
+              <option value="EXPIRED">EXPIRED</option>
+              <option value="REQUIRES PROFESSIONAL REVIEW">REQUIRES PROFESSIONAL REVIEW</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th aria-sort="ascending"><button type="button" class="sort-btn" data-sort="ref">Ref &#8597;</button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="city">Property / City / Sector &#8597;</button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="epcRating">EPC &#8597;</button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="expiryDate">Lodged / Expiry &#8597;</button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="floorAreaSqm">Area &#8597;</button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="rateableValue">Est. RV &#8597;</button></th>
+                <th>MEES Applicability</th>
+                <th>Verification Status</th>
+                <th aria-sort="none"><button type="button" class="sort-btn" data-sort="reg41Ceiling">Reg. 41 Ceiling &#8597;</button></th>
+                <th>Recommended Next Action</th>
+              </tr>
+            </thead>
+            <tbody id="sampleBody"></tbody>
+          </table>
+        </div>
+        <div class="status-note">
+          <span id="sampleCount">Showing 12 of 12 illustrative properties.</span>
+          <span><strong>Demo Notice:</strong> Click any Ref button or row to inspect all 14 property fields and download an individual report. All records are fictional illustrative examples.</span>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Ref</th>
-              <th>Illustrative Property</th>
-              <th>City</th>
-              <th>Sector</th>
-              <th>EPC</th>
-              <th>Area (m&sup2;)</th>
-              <th>Est. RV</th>
-              <th>Max Reg. 41 (3+ mo)</th>
-              <th>Triage Action</th>
-            </tr>
-          </thead>
-          <tbody id="sampleBody"></tbody>
-        </table>
+      <!-- Tab 2: EPC Expiry & Monitoring Timeline -->
+      <div class="dash-panel" id="panelTimeline" role="tabpanel" aria-labelledby="tabBtnTimeline">
+        <div class="kpi-strip">
+          <div class="kpi-card"><div class="kv num" style="color:var(--crimson);" id="tlExpiredCnt">2</div><div class="kl">Expired Certificates</div></div>
+          <div class="kpi-card"><div class="kv num" style="color:var(--amber);" id="tlApproachingCnt">2</div><div class="kl">Expiring &le; 12 Months</div></div>
+          <div class="kpi-card"><div class="kv num" style="color:var(--crimson);" id="tlMissingCnt">1</div><div class="kl">Missing Certificates</div></div>
+          <div class="kpi-card"><div class="kv num" style="color:var(--blue);" id="tlRecentCnt">2</div><div class="kl">Recent Updates (&le;6m)</div></div>
+          <div class="kpi-card"><div class="kv num" id="tlReviewCnt">2</div><div class="kl">Requires Prof. Review</div></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="reg-footnote" style="margin-top:0;flex:1;">
+            <strong>Legal Distinction:</strong> An <strong>expired EPC certificate</strong> does <strong>not</strong> automatically establish a legal MEES breach. Re-assessment and tenancy/exemption checks are required before concluding non-compliance.
+          </div>
+          <div class="search-export">
+            <select id="timelineFilter" aria-label="Filter timeline status">
+              <option value="ALL">All Certificate States</option>
+              <option value="EXPIRED">Expired Certificates</option>
+              <option value="APPROACHING">Approaching Expiry (&le;12m)</option>
+              <option value="MISSING">Missing Certificates</option>
+              <option value="RECENT_UPDATE">Recent EPC Updates</option>
+              <option value="REVIEW">Requires Professional Review</option>
+              <option value="VALID">Valid Compliant</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Illustrative Property</th>
+                <th>EPC</th>
+                <th>Lodgement Date</th>
+                <th>Expiry Date</th>
+                <th>Timeline Status</th>
+                <th>Legal &amp; Monitoring Distinction Note</th>
+              </tr>
+            </thead>
+            <tbody id="timelineBody"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="status-note">
-        <span id="sampleCount">Showing 10 of 10 illustrative properties.</span>
-        <span><strong>Demo Data Notice:</strong> All addresses, references, and values above are illustrative examples for format demonstration only.</span>
+
+      <!-- Tab 3: Evidence Management Register -->
+      <div class="dash-panel" id="panelEvidence" role="tabpanel" aria-labelledby="tabBtnEvidence">
+        <div class="toolbar">
+          <div class="reg-footnote" style="margin-top:0;flex:1;">
+            <strong>Demo Evidence Scope:</strong> Public-data checks do <strong>not</strong> establish complete legal compliance. Confidential leases, rent rolls, or client documents are <strong>never</strong> collected in demo mode.
+          </div>
+          <div class="search-export">
+            <select id="evidenceFilter" aria-label="Filter by evidence verification status">
+              <option value="ALL">All Evidence Statuses</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="UNVERIFIED">UNVERIFIED</option>
+              <option value="MISSING">MISSING</option>
+              <option value="EXPIRED">EXPIRED</option>
+              <option value="REQUIRES PROFESSIONAL REVIEW">REQUIRES PROFESSIONAL REVIEW</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref &amp; Mgmt Desk</th>
+                <th>Overall Status</th>
+                <th>EPC Certificate</th>
+                <th>Floor Area</th>
+                <th>RV Source</th>
+                <th>Exemption Evidence</th>
+                <th>Assessment / Checked</th>
+                <th>Public Sources</th>
+                <th>Outstanding Information</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 7: Report Generator -->
+  <section id="reports" class="block">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Client-Side Report Studio</div>
+        <h2>Advanced Report Generator (Excel, PDF &amp; CSV)</h2>
+        <p>Generate formatted, board-ready demonstration reports directly in your browser. Every export embeds generation date, reporting period, data sources, calculation methodology, assumptions, verification status, and limitations.</p>
+      </div>
+
+      <div class="report-grid">
+        <div class="card">
+          <div class="field">
+            <label for="reportTypeSelect">Select Report Type (A&ndash;F)</label>
+            <select id="reportTypeSelect">
+              <option value="A">A. Individual Property Risk Report</option>
+              <option value="B" selected>B. Portfolio Summary Report</option>
+              <option value="C">C. EPC Expiry Report</option>
+              <option value="D">D. Regulation 41 Exposure Report</option>
+              <option value="E">E. Missing Evidence Report</option>
+              <option value="F">F. Management Executive Summary</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reportPropertySelect">Target Property (Used for Report A)</label>
+            <select id="reportPropertySelect" disabled></select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="reportPeriodInput">Reporting Period Label</label>
+            <input type="text" id="reportPeriodInput" value="Q4 2026 Screening Baseline (England &amp; Wales)">
+          </div>
+
+          <div class="report-actions">
+            <button type="button" class="btn btn-primary" id="dlReportXlsx">Download Excel (.xlsx)</button>
+            <button type="button" class="btn btn-emerald" id="dlReportPdf">Download PDF (.pdf)</button>
+            <button type="button" class="btn btn-outline" id="dlReportCsv">Download CSV (.csv)</button>
+            <button type="button" class="btn btn-outline" id="openPrintReport">Print View</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-active">Audit Metadata Included in Every Output</span>
+          <h3 id="repPrevTitle">Report B: Portfolio Summary Report</h3>
+          <ul class="report-meta-list" id="repPrevMeta"></ul>
+          <div class="reg-footnote" style="margin-top:16px;">
+            <strong>Format Guarantee:</strong> Excel files are generated as multi-sheet OOXML <code>.xlsx</code> workbooks (<code>Report_Metadata</code>, <code>Data_Schedule</code>, <code>Methodology_Limits</code>); PDF files are generated as structured multi-page A4 documents with zero external API calls.
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Workflow -->
-  <section id="workflow" class="block">
+  <section id="workflow" class="block alt">
     <div class="container">
       <div class="sec-head center">
-        <div class="sec-kicker">Simple 3-Step Delivery</div>
-        <h2>From Postcode List to Board-Ready Pack in 48 Hours</h2>
-        <p>Designed around busy commercial surveying teams who need clean screening output without onboarding a heavyweight ESG software platform.</p>
+        <div class="sec-kicker">Structured 3-Step Delivery</div>
+        <h2>From Postcode Schedule to Board-Ready Pack</h2>
+        <p>Built for commercial property surveyors, asset managers, and landlords who need clean public-record triage without heavyweight enterprise software contracts.</p>
       </div>
       <div class="grid-3">
         <article class="card">
           <div class="step-num">STEP 01</div>
-          <h3>Share Portfolio Scope</h3>
-          <p>Email a simple spreadsheet or list of commercial postcodes, addresses, or client portfolio domains. No tenant names, lease PDFs, or sensitive rent rolls are needed.</p>
+          <h3>Confirm Scope &amp; Address List</h3>
+          <p>Share a spreadsheet of commercial postcodes, addresses, or UPRNs. Do not send confidential tenant names, signed lease PDFs, or rent rolls.</p>
         </article>
         <article class="card">
           <div class="step-num">STEP 02</div>
-          <h3>Cross-Check &amp; Risk Score</h3>
-          <p>We reconcile public England &amp; Wales EPC register lodgements, certificate expiry windows, floor areas, and Rateable Value penalty ceilings—flagging gaps and missing records.</p>
+          <h3>Reconcile Public Registers</h3>
+          <p>We cross-check England &amp; Wales EPC register lodgements, 10-year expiry windows, floor areas (&gt;1,000 m&sup2; vs &le;1,000 m&sup2;), VOA Rateable Value penalty ceilings, and evidence gaps.</p>
         </article>
         <article class="card">
           <div class="step-num">STEP 03</div>
-          <h3>Receive Excel + PDF Pack</h3>
-          <p>Get a filterable RAG-scored Excel workbook alongside a concise executive PDF brief ready for partner reviews, landlord calls, or retrofit prioritisation.</p>
+          <h3>Deliver Excel + PDF Triage Pack</h3>
+          <p>Receive an unlocked Excel workbook and Executive PDF brief separating in-force Band E issues from 2031 policy planning items and missing evidence.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Pricing -->
-  <section id="pricing" class="block alt">
+  <!-- Phase 8: Pricing & Commercial Terms -->
+  <section id="pricing" class="block">
     <div class="container">
       <div class="sec-head center">
-        <div class="sec-kicker">Fixed-Fee Pricing</div>
-        <h2>Clear, One-Off Portfolio Packs</h2>
-        <p>No per-seat licences or annual contracts. Choose a fixed pack for a single instruction or client pitch.</p>
+        <div class="sec-kicker">Transparent Fixed-Fee Packs</div>
+        <h2>Clear Scope, Deliverables &amp; Terms</h2>
+        <p>One-off fixed pricing with defined unit caps, revision terms, and exclusions. No recurring fees unless you commission Quarterly Monitoring.</p>
         <div class="currency-toggle" role="group" aria-label="Select display currency">
-          <button type="button" class="curr-btn active" data-curr="GBP">GBP (&pound;)</button>
-          <button type="button" class="curr-btn" data-curr="USD">USD ($)</button>
+          <button type="button" class="curr-btn active" data-curr="GBP" aria-pressed="true">GBP (&pound;)</button>
+          <button type="button" class="curr-btn" data-curr="USD" aria-pressed="false">USD ($)</button>
         </div>
       </div>
 
       <div class="grid-3">
         <article class="card pricing-card featured">
-          <span class="featured-tag">Recommended Pilot</span>
+          <span class="featured-tag">Pilot Pack</span>
           <h3>Single Portfolio Pilot</h3>
           <div class="price-main num" data-gbp="&pound;499" data-usd="~$640">&pound;499</div>
-          <div class="price-sub">One-off fixed fee &middot; Up to 50 commercial units</div>
+          <div class="price-sub">Fixed fee &middot; Up to 50 commercial units</div>
           <ul class="feat-list">
-            <li><span class="check-ico">&#10003;</span>England &amp; Wales public EPC Band &amp; expiry check</li>
-            <li><span class="check-ico">&#10003;</span>Regulation 41 RV penalty ceiling per asset</li>
-            <li><span class="check-ico">&#10003;</span>Priority flags for Band F/G &amp; missing lodgements</li>
-            <li><span class="check-ico">&#10003;</span>Filterable Excel tracker + Executive PDF summary</li>
-            <li><span class="check-ico">&#10003;</span>48-hour delivery from scope confirmation</li>
+            <li><span class="check-ico">&#10003;</span>England &amp; Wales public EPC rating &amp; expiry triage</li>
+            <li><span class="check-ico">&#10003;</span>Reg. 41 RV penalty ceiling per Band F/G unit</li>
+            <li><span class="check-ico">&#10003;</span>&gt;1,000 m&sup2; 2031 EPC B watchlist tagging</li>
+            <li><span class="check-ico">&#10003;</span>Unlocked Excel tracker + Executive PDF brief</li>
+            <li><span class="check-ico">&#10003;</span>48-hour delivery from written scope confirmation &amp; invoice settlement</li>
           </ul>
           <button type="button" class="btn btn-primary" data-select-pkg="Single Portfolio Pilot (£499 / up to 50 units)">Select Pilot Pack</button>
         </article>
@@ -1322,13 +588,13 @@
         <article class="card pricing-card">
           <h3>Multi-Fund / Regional Audit</h3>
           <div class="price-main num" data-gbp="&pound;750" data-usd="~$965">&pound;750</div>
-          <div class="price-sub">One-off fixed fee &middot; Up to 200 commercial units</div>
+          <div class="price-sub">Fixed fee &middot; Up to 200 commercial units</div>
           <ul class="feat-list">
-            <li><span class="check-ico">&#10003;</span>Everything inside the Single Portfolio Pilot</li>
-            <li><span class="check-ico">&#10003;</span>Band D/E future-uplift watchlist &amp; expiry sort</li>
-            <li><span class="check-ico">&#10003;</span>Entity / region / sector roll-up summary tabs</li>
-            <li><span class="check-ico">&#10003;</span>1 revision round + written Q&amp;A handover notes</li>
-            <li><span class="check-ico">&#10003;</span>72-hour turnaround from scope confirmation</li>
+            <li><span class="check-ico">&#10003;</span>All Single Portfolio Pilot deliverables up to 200 units</li>
+            <li><span class="check-ico">&#10003;</span>EPC expiry calendar &amp; missing-evidence register tab</li>
+            <li><span class="check-ico">&#10003;</span>Region, sector &amp; floor-area (&gt;1,000 m&sup2;) roll-up tabs</li>
+            <li><span class="check-ico">&#10003;</span>1 structured revision round + written Q&amp;A handover</li>
+            <li><span class="check-ico">&#10003;</span>72-hour delivery from written scope confirmation &amp; settlement</li>
           </ul>
           <button type="button" class="btn btn-outline" data-select-pkg="Multi-Fund / Regional Audit (£750 / up to 200 units)">Select Regional Pack</button>
         </article>
@@ -1336,82 +602,89 @@
         <article class="card pricing-card">
           <h3>Quarterly Monitoring</h3>
           <div class="price-main num" data-gbp="Custom" data-usd="Custom">Custom</div>
-          <div class="price-sub">For 200+ units or ongoing advisory mandates</div>
+          <div class="price-sub">Custom quotation &middot; 200+ units or ongoing mandates</div>
           <ul class="feat-list">
-            <li><span class="check-ico">&#10003;</span>Scheduled quarterly EPC register re-checks</li>
-            <li><span class="check-ico">&#10003;</span>Alerts for newly lodged or expiring certificates</li>
-            <li><span class="check-ico">&#10003;</span>White-label workbook formatting for client decks</li>
-            <li><span class="check-ico">&#10003;</span>Dedicated direct email support channel</li>
-            <li><span class="check-ico">&#10003;</span>Scoped quote provided within 1 business day</li>
+            <li><span class="check-ico">&#10003;</span>Scheduled quarterly public EPC &amp; expiry re-checks</li>
+            <li><span class="check-ico">&#10003;</span>Change log of newly lodged or expired certificates</li>
+            <li><span class="check-ico">&#10003;</span>Custom workbook formatting for asset committees</li>
+            <li><span class="check-ico">&#10003;</span>Agreed SLA, revision allowance &amp; change-order rates</li>
+            <li><span class="check-ico">&#10003;</span>Written quotation issued within 1 UK business day</li>
           </ul>
           <button type="button" class="btn btn-outline" data-select-pkg="Quarterly Monitoring / Enterprise (200+ units)">Request Custom Quote</button>
         </article>
       </div>
-      <p style="text-align:center;font-size:12.5px;color:var(--slate-500);margin-top:20px;">
-        Invoiced in GBP via Wise / Bank Transfer (USD equivalents shown at an approximate reference rate of &pound;1 &approx; $1.285).
+
+      <p style="text-align:center;font-size:12.5px;color:var(--slate-500);margin-top:18px;">
+        All engagements are invoiced in GBP via Wise or Bank Transfer (USD display figures use an illustrative reference rate of &pound;1 &approx; $1.285).
       </p>
 
-      <!-- Compact comparison table -->
-      <div style="margin-top:44px;">
-        <h3 style="text-align:center;color:var(--navy);margin:0 0 18px;font-size:20px;">How Fixed-Fee Triage Compares</h3>
-        <div class="table-wrap">
-          <table class="comp-table" style="min-width:640px;">
-            <thead>
-              <tr>
-                <th>Factor</th>
-                <th>Manual In-House Checking</th>
-                <th>Typical ESG SaaS Platform</th>
-                <th class="hl">UK MEESRadar Fixed Pack</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Pricing Model</strong></td>
-                <td>Internal surveyor hours</td>
-                <td>Annual contract + seat fees</td>
-                <td class="hl">One-off &pound;499 / &pound;750 fixed</td>
-              </tr>
-              <tr>
-                <td><strong>Setup / Onboarding</strong></td>
-                <td>Ad-hoc spreadsheets</td>
-                <td>Weeks of data onboarding</td>
-                <td class="hl">Postcode list over email</td>
-              </tr>
-              <tr>
-                <td><strong>Turnaround</strong></td>
-                <td>1&ndash;3 weeks alongside client work</td>
-                <td>Ongoing self-service setup</td>
-                <td class="hl">48&ndash;72 hours target delivery</td>
-              </tr>
-              <tr>
-                <td><strong>Output Format</strong></td>
-                <td>Unstandardized notes</td>
-                <td>Locked inside web portal</td>
-                <td class="hl">Editable Excel + Executive PDF</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="terms-grid">
+        <div class="terms-card">
+          <h4>Customer Inputs, Delivery Conditions &amp; Revisions</h4>
+          <ul>
+            <li><strong>What you supply:</strong> Commercial unit addresses, postcodes, and/or UPRNs (plus optional internal property IDs). Do not provide confidential tenant PII or rent rolls.</li>
+            <li><strong>Delivery clock:</strong> 48-hour (&le;50 units) or 72-hour (&le;200 units) turnaround begins after written confirmation of unit list and invoice settlement/terms.</li>
+            <li><strong>Revision limits:</strong> Pilot Pack includes 1 address/matching clarification pass within 5 business days of delivery; Regional Audit includes 1 structured revision round + written Q&amp;A.</li>
+            <li><strong>Additional work:</strong> Extra units beyond pack cap, complex multi-hereditament splits, or rush turnarounds are quoted in writing before commencement.</li>
+          </ul>
+        </div>
+
+        <div class="terms-card">
+          <h4>Scope Exclusions, Data Limitations &amp; Payment</h4>
+          <ul>
+            <li><strong>Scope exclusions:</strong> No physical site surveys, no accredited Non-Domestic EPC assessments or lodgements, no RICS valuations, no formal legal advice, and no Scotland/NI coverage.</li>
+            <li><strong>Public data limitations:</strong> Public EPC and VOA records may lag recent refurbishments, splits, or pending PRS Exemption filings; findings require professional verification prior to enforcement response.</li>
+            <li><strong>Payment process:</strong> Fixed-fee GBP invoice issued after scope confirmation, payable via Wise or Bank Transfer prior to final pack dispatch (or per agreed commercial terms).</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact / Intake Form -->
+  <!-- Phase 11: About, Methodology & Limitations -->
+  <section id="methodology" class="block alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Trust, Methodology &amp; Independence</div>
+        <h2>About UK MEESRadar &amp; Public-Data Methodology</h2>
+        <p>Full transparency on who operates this service, which public registers are checked, data freshness limitations, and regulatory disclaimers.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Service Identity &amp; Independence</h3>
+          <p><strong>UK MEESRadar</strong> is an independent commercial property compliance screening service operated by <strong>Priyanshu Keshari (Sole Proprietor)</strong>. It is strictly <strong>not affiliated with, endorsed by, or connected to GOV.UK, the Department for Energy Security and Net Zero (DESNZ), or the Valuation Office Agency (VOA)</strong>.</p>
+          <p style="margin-top:10px;"><strong>Scope &amp; Jurisdiction:</strong> Covers non-domestic private rented properties in <strong>England &amp; Wales</strong> only. We do not offer legal representation, RICS surveying, or accredited EPC lodgement services.</p>
+        </article>
+
+        <article class="card">
+          <h3>Data Sources, Freshness &amp; Limitations</h3>
+          <ul class="reg-list">
+            <li><strong>Primary Public Registers:</strong> GOV.UK Non-Domestic EPC Register, VOA Non-Domestic Rating List, and GOV.UK PRS Exemptions Register.</li>
+            <li><strong>Data Freshness:</strong> Screening packs reflect public register records on the audit verification date; official registers can reflect lodgement or VOA list update lags.</li>
+            <li><strong>Public-Data Limitations:</strong> Public records cannot confirm private lease terms, excluded short/long leases, unregistered works, or pending exemption evidence. Always instruct a qualified property solicitor or accredited energy assessor before acting on compliance notices.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 9: Pilot Request System -->
   <section id="contact" class="block">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Start a Pilot</div>
-        <h2>Request a Portfolio Triage Brief</h2>
-        <p>Submit basic scope details below to generate a ready-to-send email brief addressed directly to Priyanshu Keshari. No payment is taken here—we confirm scope and turnaround before invoicing.</p>
+        <div class="sec-kicker">Start a Portfolio Triage</div>
+        <h2>Generate Your Pilot Request Brief</h2>
+        <p>Complete the form below to generate a structured enquiry brief locally in your browser. <strong>This static website has no backend server</strong>—nothing is transmitted automatically; you review and send the brief manually from your own email client.</p>
       </div>
 
       <div class="intake-grid">
         <aside class="contact-card">
           <h3>Direct Desk Contact</h3>
-          <p>Every enquiry is reviewed personally—no automated sequences or call-centre handoffs. Expect a clear scope confirmation within one UK business day.</p>
+          <p>Enquiries are reviewed directly by the principal. We confirm unit scope, exclusions, and turnaround in writing before issuing an invoice.</p>
           <div class="c-meta">
             <div>
-              <strong>Principal &amp; Signatory</strong>
+              <strong>Operator &amp; Signatory</strong>
               Priyanshu Keshari (Sole Proprietor)
             </div>
             <div>
@@ -1420,68 +693,107 @@
             </div>
             <div>
               <strong>Invoicing &amp; Settlement</strong>
-              Wise / Bank Transfer (GBP details shared on invoice)
+              Wise / Bank Transfer (GBP invoice)
             </div>
             <div>
-              <strong>Coverage</strong>
-              England &amp; Wales Commercial / Non-Domestic Portfolios
+              <strong>Jurisdiction</strong>
+              England &amp; Wales Non-Domestic PRS
             </div>
             <div>
-              <strong>Response Hours</strong>
-              Mon&ndash;Fri, 09:30&ndash;17:30 GMT (UK business hours)
+              <strong>Operating Hours</strong>
+              Mon&ndash;Fri, 09:30&ndash;17:30 GMT
             </div>
           </div>
         </aside>
 
         <div class="card">
           <form id="briefForm" novalidate>
+            <!-- Honeypot spam trap -->
+            <div class="sr-only" aria-hidden="true">
+              <label for="fWebsiteTrap">Leave this field empty</label>
+              <input type="text" id="fWebsiteTrap" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="row-2">
               <div class="field">
-                <label for="fName">Your Name *</label>
-                <input type="text" id="fName" placeholder="e.g. Sarah Mitchell" required>
+                <label for="fName">Full Name *</label>
+                <input type="text" id="fName" name="fullName" autocomplete="name" placeholder="e.g. Sarah Mitchell" aria-describedby="errName" required>
+                <span class="field-err" id="errName" role="alert"></span>
               </div>
               <div class="field">
-                <label for="fEmail">Work Email *</label>
-                <input type="email" id="fEmail" placeholder="name@company.co.uk" required>
+                <label for="fEmail">Business Email *</label>
+                <input type="email" id="fEmail" name="businessEmail" autocomplete="email" placeholder="name@company.co.uk" aria-describedby="errEmail" required>
+                <span class="field-err" id="errEmail" role="alert"></span>
               </div>
             </div>
+
             <div class="row-2">
               <div class="field">
-                <label for="fFirm">Firm / Organisation *</label>
-                <input type="text" id="fFirm" placeholder="e.g. Mitchell Commercial LLP" required>
+                <label for="fFirm">Organisation / Firm *</label>
+                <input type="text" id="fFirm" name="organisation" autocomplete="organization" placeholder="e.g. Mitchell Commercial LLP" aria-describedby="errFirm" required>
+                <span class="field-err" id="errFirm" role="alert"></span>
               </div>
               <div class="field">
-                <label for="fUnits">Approx. Portfolio Size</label>
-                <select id="fUnits">
+                <label for="fUnits">Portfolio Size *</label>
+                <select id="fUnits" name="portfolioSize" aria-describedby="errUnits" required>
                   <option value="1–50 commercial units">1&ndash;50 commercial units</option>
                   <option value="51–200 commercial units">51&ndash;200 commercial units</option>
                   <option value="200+ commercial units">200+ commercial units</option>
                 </select>
+                <span class="field-err" id="errUnits" role="alert"></span>
               </div>
             </div>
-            <div class="field">
-              <label for="fPkg">Package</label>
-              <select id="fPkg">
-                <option value="Single Portfolio Pilot (£499 / up to 50 units)">Single Portfolio Pilot (&pound;499 / up to 50 units)</option>
-                <option value="Multi-Fund / Regional Audit (£750 / up to 200 units)">Multi-Fund / Regional Audit (&pound;750 / up to 200 units)</option>
-                <option value="Quarterly Monitoring / Enterprise (200+ units)">Quarterly Monitoring / Enterprise (200+ units)</option>
-              </select>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="fLocation">Property Location(s) *</label>
+                <input type="text" id="fLocation" name="propertyLocation" placeholder="e.g. London &amp; West Midlands (E&amp;W)" aria-describedby="errLocation" required>
+                <span class="field-err" id="errLocation" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="fDate">Desired Completion Date</label>
+                <input type="date" id="fDate" name="desiredDate" aria-describedby="errDate">
+                <span class="field-err" id="errDate" role="alert"></span>
+              </div>
             </div>
-            <div class="field">
-              <label for="fNotes">Scope Notes / Target Postcodes or Deadline</label>
-              <textarea id="fNotes" rows="4" placeholder="Share any target region, lease-renewal deadline, or asset count details. (Do not paste sensitive tenant PII.)"></textarea>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="fPkg">Required Package *</label>
+                <select id="fPkg" name="requiredPackage" aria-describedby="errPkg" required>
+                  <option value="Single Portfolio Pilot (£499 / up to 50 units)">Single Portfolio Pilot (&pound;499 / up to 50 units)</option>
+                  <option value="Multi-Fund / Regional Audit (£750 / up to 200 units)">Multi-Fund / Regional Audit (&pound;750 / up to 200 units)</option>
+                  <option value="Quarterly Monitoring / Enterprise (200+ units)">Quarterly Monitoring / Enterprise (200+ units)</option>
+                </select>
+                <span class="field-err" id="errPkg" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="fHuman">Spam Check: What is 3 + 4? *</label>
+                <input type="text" id="fHuman" name="humanAnswer" inputmode="numeric" placeholder="Enter 7" aria-describedby="errHuman" required>
+                <span class="field-err" id="errHuman" role="alert"></span>
+              </div>
             </div>
-            <div class="err-msg" id="formErr">Please enter your name, a valid work email, and your firm name.</div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Generate Ready-to-Send Email Brief</button>
+
+            <div class="field">
+              <label for="fNotes">Scope Notes / Target Postcodes or Lease Events</label>
+              <textarea id="fNotes" name="scopeNotes" rows="4" placeholder="Describe asset sectors, approximate unit count, or target dates. Do NOT paste confidential tenant names, leases, or rent rolls."></textarea>
+            </div>
+
+            <div class="privacy-inline">
+              <strong>Local Processing &amp; Privacy Notice:</strong> Clicking &ldquo;Generate Email Brief&rdquo; formats text strictly inside your browser. <strong>Your enquiry has NOT been submitted to any server or database.</strong> You must manually send the generated brief to <code>priyanshuukesharii13@gmail.com</code>. See our <a href="privacy.html" style="color:var(--emerald);text-decoration:underline;font-weight:700;">Privacy &amp; Data Notice</a>.
+            </div>
+
+            <div class="field-err" id="formErr" role="alert" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Generate Email Brief Locally</button>
           </form>
 
-          <div class="brief-output" id="briefOutput">
-            <strong style="color:#065f46;font-size:14.5px;">Brief ready &mdash; send via email or copy to clipboard:</strong>
+          <div class="brief-output" id="briefOutput" aria-live="polite">
+            <strong style="color:#0f514b;font-size:14.5px;">Local brief generated (not yet sent) &mdash; please send manually using your email client:</strong>
             <pre id="briefText"></pre>
             <div class="brief-actions">
               <a id="mailtoLink" href="#" class="btn btn-emerald btn-sm">Open in Email Client</a>
               <button type="button" class="btn btn-outline btn-sm" id="copyBriefBtn">Copy Brief</button>
-              <button type="button" class="btn btn-outline btn-sm" id="dlBriefBtn">Download .txt</button>
+              <button type="button" class="btn btn-outline btn-sm" id="dlBriefBtn">Download Brief (.txt)</button>
             </div>
           </div>
         </div>
@@ -1494,33 +806,29 @@
     <div class="container">
       <div class="sec-head center">
         <div class="sec-kicker">Frequently Asked Questions</div>
-        <h2>Practical Answers for Surveying &amp; Asset Teams</h2>
+        <h2>Clear Answers for Property &amp; Compliance Teams</h2>
       </div>
 
       <div class="faq-list" id="faqList">
         <div class="faq-item open">
-          <button type="button" class="faq-q">Does this replace a formal EPC assessment or legal advice?<span class="faq-plus">+</span></button>
-          <div class="faq-a">No. UK MEESRadar is a public-data screening and portfolio triage service. It helps teams quickly identify Band F/G breaches, expiring certificates, missing records, and RV exposure so you can direct accredited energy assessors and property solicitors only where action is actually needed.</div>
+          <button type="button" class="faq-q" aria-expanded="true" aria-controls="faqA1">What changed in the June 2026 MEES interim response?<span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faqA1">On 18 June 2026, DESNZ published its interim response proposing EPC Band B by 2031 for non-domestic private rented buildings above 1,000 m&sup2; (where cost-effective), intending for buildings of 1,000 m&sup2; or less to retain EPC Band E, dropping the previously considered 2027 EPC C milestone, and retaining existing exemptions and the 7-year payback test. All 2031 changes remain policy intentions subject to secondary legislation.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">What information do you need from us to start?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Just a basic list of commercial property addresses, postcodes, or portfolio domains—plus optional unit count or lease-event priorities. You do not need to send tenant names, confidential leases, or rent rolls.</div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA2">Does an expired EPC certificate mean a property is in legal MEES breach?<span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faqA2">No. An expired EPC does not automatically establish a legal MEES breach. Compliance depends on whether the building is currently let under a qualifying tenancy, whether an EPC is legally required at that point, what rating applies, and whether a valid exemption is registered.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">How is the Regulation 41 penalty figure calculated?<span class="faq-plus">+</span></button>
-          <div class="faq-a">The calculator applies England &amp; Wales non-domestic statutory maximums: for breaches under 3 months, 10% of Rateable Value (min &pound;5,000, max &pound;50,000); for breaches of 3 months or more, 20% of Rateable Value (min &pound;10,000, max &pound;150,000); plus up to &pound;5,000 where false or misleading exemption information is registered. Actual penalties are set by local enforcement authorities.</div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA3">Are the Regulation 41 calculator outputs actual fines?<span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faqA3">No. Regulation 41 of SI 2015/962 specifies <strong>statutory maximum penalty ceilings</strong> (&ldquo;not exceeding&rdquo; 10% RV / &pound;5k&ndash;&pound;50k for &lt;3 months, or 20% RV / &pound;10k&ndash;&pound;150k for 3+ months, plus up to &pound;5,000 under Reg 41(4)). They are not fixed or minimum penalties; enforcement authorities determine actual penalties at their discretion.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">Do you cover Scotland or Northern Ireland properties?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Current MEESRadar penalty modeling covers <strong>England &amp; Wales</strong> non-domestic properties only. Scotland and Northern Ireland maintain separate EPC and building-performance legislation and are excluded from E&amp;W Reg. 41 calculations.</div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA4">What is the status of the Energy Independence Bill [2026–27]?<span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faqA4">Introduced on 4 November 2026 and passing Second Reading on 3 December 2026, the Bill is currently at Public Bill Committee Stage (expected to report by 4 March 2027). It proposes stronger MEES enforcement powers (property inspections, a central compliance database, data-sharing, and widened enforcement bodies) but is not yet enacted law.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">How do invoicing and payment work?<span class="faq-plus">+</span></button>
-          <div class="faq-a">After we confirm your property count and scope over email, a fixed-fee invoice is issued payable via Wise or Bank Transfer (GBP details shared on invoice; USD reference quotes available on request). There are no recurring charges unless you opt into quarterly monitoring.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">Can we re-use the Excel workbook internally or with clients?<span class="faq-plus">+</span></button>
-          <div class="faq-a">Yes. Every deliverable comes as an unlocked, editable Excel workbook plus a clean PDF executive brief so your surveyors, partners, or landlords can filter, annotate, and present findings directly.</div>
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faqA5">Does UK MEESRadar provide legal advice or accredited EPCs?<span class="faq-plus">+</span></button>
+          <div class="faq-a" id="faqA5">No. UK MEESRadar is an independent public-data screening and risk triage service. We are not affiliated with GOV.UK, DESNZ, or VOA, and our packs do not substitute for formal legal advice, RICS valuations, or accredited Non-Domestic Energy Assessments.</div>
         </div>
       </div>
     </div>
@@ -1532,401 +840,67 @@
     <div class="foot-grid">
       <div>
         <h4>UK MEESRadar</h4>
-        <p style="margin:0 0 12px;max-width:360px;color:#94a3b8;line-height:1.6;">Independent public-data MEES compliance triage for England &amp; Wales non-domestic commercial portfolios. Fixed-fee Excel &amp; PDF packs built for surveyors, landlords, and asset managers.</p>
-        <a href="mailto:priyanshuukesharii13@gmail.com" style="color:#6ee7b7;font-weight:700;">priyanshuukesharii13@gmail.com</a>
+        <p style="margin:0 0 12px;max-width:380px;color:#b5cdd0;line-height:1.6;">Independent public-data commercial EPC &amp; MEES compliance triage for England &amp; Wales portfolios. Operated by Priyanshu Keshari (Sole Proprietor).</p>
+        <a href="mailto:priyanshuukesharii13@gmail.com" style="color:#5eead4;font-weight:700;">priyanshuukesharii13@gmail.com</a>
       </div>
       <div>
         <h4>Navigation</h4>
         <ul>
-          <li><a href="#regulations">Regulations</a></li>
-          <li><a href="#calculator">Penalty Calculator</a></li>
-          <li><a href="#sample">Sample Triage Demo</a></li>
-          <li><a href="#pricing">Pricing Packs</a></li>
-          <li><a href="#contact">Request Pilot Audit</a></li>
+          <li><a href="#regulations">Regulations &amp; 2026 Update</a></li>
+          <li><a href="#calculator">Reg. 41 Calculator</a></li>
+          <li><a href="#sample">Portfolio Intelligence</a></li>
+          <li><a href="#reports">Report Generator</a></li>
+          <li><a href="#pricing">Pricing &amp; Terms</a></li>
+          <li><a href="#contact">Request Pilot Brief</a></li>
           <li><a href="privacy.html">Privacy &amp; Data Notice</a></li>
         </ul>
       </div>
       <div>
-        <h4>Key Details</h4>
+        <h4>Scope &amp; Governance</h4>
         <ul>
           <li>Principal: Priyanshu Keshari</li>
+          <li>Jurisdiction: England &amp; Wales Only</li>
           <li>Settlement: Wise / Bank Transfer (GBP)</li>
-          <li>Scope: England &amp; Wales Commercial</li>
-          <li>Delivery: 48&ndash;72 hrs (fixed packs)</li>
+          <li>Not affiliated with GOV.UK, DESNZ, or VOA</li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>&copy; 2026&ndash;2027 UK MEESRadar &middot; Priyanshu Keshari (Sole Proprietor). All rights reserved.</span>
-      <span>Informational triage service only. Not affiliated with GOV.UK, DESNZ, or VOA. Not legal or surveying advice.</span>
+      <span>&copy; 2026 UK MEESRadar &middot; Priyanshu Keshari (Sole Proprietor).</span>
+      <span>Informational public-data screening only. Not legal, valuation, or accredited EPC surveying advice.</span>
     </div>
   </div>
 </footer>
 
-<!-- Asset Brief Modal -->
+<!-- 14-Field Property Detail Modal -->
 <div class="modal-backdrop" id="assetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-head">
       <div>
         <div id="modalRef" style="font-size:12px;font-weight:800;color:var(--emerald);letter-spacing:0.04em;"></div>
-        <h3 id="modalTitle" style="margin:4px 0 0;color:var(--navy);font-size:20px;"></h3>
+        <h3 id="modalTitle" style="margin:4px 0 0;color:var(--navy);font-size:19px;"></h3>
       </div>
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close property detail dialog">&times;</button>
     </div>
     <div class="modal-grid" id="modalGrid"></div>
-    <div style="background:var(--slate-100);border-radius:10px;padding:14px;font-size:14px;color:var(--slate-700);margin-bottom:16px;" id="modalNote"></div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
-      <a href="#contact" class="btn btn-primary btn-sm" id="modalAuditBtn">Request Audit Like This</a>
+    <div style="background:var(--slate-100);border-radius:10px;padding:14px;font-size:13.5px;color:var(--slate-700);margin-bottom:16px;" id="modalNote"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="modalDlXlsx">Download Property Excel</button>
+        <button type="button" class="btn btn-emerald btn-sm" id="modalDlPdf">Download Property PDF</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
+        <a href="#contact" class="btn btn-outline btn-sm" id="modalAuditBtn">Request Brief</a>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-(function () {
-  "use strict";
-
-  const GBP = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
-  const NUM = new Intl.NumberFormat("en-GB");
-
-  function fmtGBP(v) { return GBP.format(Math.round(v)); }
-  function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-  function csvCell(val) {
-    let s = String(val == null ? "" : val);
-    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-    return '"' + s.replace(/"/g, '""') + '"';
-  }
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2600);
-  }
-
-  // Mobile nav
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-  menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
-
-  // Regulation 41 formula
-  function calcReg41Unit(rv, isLong) {
-    if (isLong) return Math.min(150000, Math.max(10000, rv * 0.20));
-    return Math.min(50000, Math.max(5000, rv * 0.10));
-  }
-
-  // Calculator state & wiring
-  const rvInput = document.getElementById("rvInput");
-  const rvRange = document.getElementById("rvRange");
-  const fgInput = document.getElementById("fgInput");
-  const fgRange = document.getElementById("fgRange");
-  const deInput = document.getElementById("deInput");
-  const capexInput = document.getElementById("capexInput");
-  const exemptionCheck = document.getElementById("exemptionCheck");
-  const tierShort = document.getElementById("tierShort");
-  const tierLong = document.getElementById("tierLong");
-  let activeTier = "long";
-  let lastCalcSummary = "";
-
-  function clampNum(el, min, max, fallback) {
-    const n = Number(el.value);
-    if (!Number.isFinite(n)) return fallback;
-    return Math.min(max, Math.max(min, n));
-  }
-
-  function updateCalc() {
-    const rv = clampNum(rvInput, 0, 5000000, 250000);
-    const fg = Math.round(clampNum(fgInput, 0, 500, 0));
-    const de = Math.round(clampNum(deInput, 0, 500, 0));
-    const capexUnit = clampNum(capexInput, 0, 1000000, 25000);
-    const addExempt = exemptionCheck.checked;
-    const isLong = activeTier === "long";
-
-    document.getElementById("rvLabel").textContent = fmtGBP(rv);
-    document.getElementById("fgLabel").textContent = fg + (fg === 1 ? " unit" : " units");
-    document.getElementById("deLabel").textContent = de + (de === 1 ? " unit" : " units");
-    document.getElementById("capexLabel").textContent = fmtGBP(capexUnit);
-
-    const shortUnit = fg > 0 ? calcReg41Unit(rv, false) : 0;
-    const longUnit = fg > 0 ? calcReg41Unit(rv, true) : 0;
-    const exemptPerUnit = addExempt ? 5000 : 0;
-
-    const shortTotal = (shortUnit + exemptPerUnit) * fg;
-    const longTotal = (longUnit + exemptPerUnit) * fg;
-    const activeUnit = isLong ? longUnit : shortUnit;
-    const activeTotal = isLong ? longTotal : shortTotal;
-    const capexTotal = de * capexUnit;
-    const ratio = activeTotal > 0 ? Math.round(activeTotal / 499) : 0;
-
-    document.getElementById("totalPenalty").textContent = fmtGBP(activeTotal);
-    document.getElementById("perUnitPenalty").textContent = fmtGBP(activeUnit + exemptPerUnit);
-    document.getElementById("shortCompare").textContent = fmtGBP(shortTotal);
-    document.getElementById("capexTotal").textContent = fmtGBP(capexTotal);
-    document.getElementById("ratioDisplay").textContent = ratio > 0 ? NUM.format(ratio) + "x" : "N/A";
-
-    const maxBar = Math.max(longTotal, 499, 1);
-    document.getElementById("barShortLbl").textContent = fmtGBP(shortTotal);
-    document.getElementById("barLongLbl").textContent = fmtGBP(longTotal);
-    document.getElementById("barShort").style.width = Math.max(shortTotal > 0 ? 3 : 0, (shortTotal / maxBar) * 100) + "%";
-    document.getElementById("barLong").style.width = Math.max(longTotal > 0 ? 3 : 0, (longTotal / maxBar) * 100) + "%";
-    document.getElementById("barAudit").style.width = Math.max(1.2, (499 / maxBar) * 100) + "%";
-
-    const pctTxt = isLong ? "20%" : "10%";
-    const capTxt = isLong ? "£10,000–£150,000" : "£5,000–£50,000";
-    const exNote = addExempt ? " + £5,000 exemption risk/unit" : "";
-    document.getElementById("formulaNote").textContent =
-      "Formula: " + pctTxt + " × " + fmtGBP(rv) + " clamped to " + capTxt + exNote +
-      " = " + fmtGBP(activeUnit + exemptPerUnit) + "/unit × " + fg + " unit(s). Statutory maximum ceilings under Reg. 41; actual local-authority penalties vary.";
-
-    lastCalcSummary =
-      "Exposure model estimate (" + (isLong ? "3+ months tier" : "<3 months tier") + "): " +
-      fg + " Band F/G unit(s) @ avg RV " + fmtGBP(rv) +
-      " -> max Reg. 41 ceiling " + fmtGBP(activeTotal) +
-      (addExempt ? " (incl. £5k exemption filing risk/unit)" : "") +
-      ". Watchlist: " + de + " Band D/E unit(s), illustrative CapEx " + fmtGBP(capexTotal) + ".";
-  }
-
-  rvInput.addEventListener("input", () => { rvRange.value = Math.min(1500000, Math.max(10000, Number(rvInput.value) || 10000)); updateCalc(); });
-  rvRange.addEventListener("input", () => { rvInput.value = rvRange.value; updateCalc(); });
-  fgInput.addEventListener("input", () => { fgRange.value = Math.min(40, Math.max(0, Number(fgInput.value) || 0)); updateCalc(); });
-  fgRange.addEventListener("input", () => { fgInput.value = fgRange.value; updateCalc(); });
-  deInput.addEventListener("input", updateCalc);
-  capexInput.addEventListener("input", updateCalc);
-  exemptionCheck.addEventListener("change", updateCalc);
-  tierShort.addEventListener("click", () => {
-    activeTier = "short";
-    tierShort.classList.add("active");
-    tierLong.classList.remove("active");
-    updateCalc();
-  });
-  tierLong.addEventListener("click", () => {
-    activeTier = "long";
-    tierLong.classList.add("active");
-    tierShort.classList.remove("active");
-    updateCalc();
-  });
-  document.getElementById("attachCalcBtn").addEventListener("click", () => {
-    const notes = document.getElementById("fNotes");
-    notes.value = lastCalcSummary + (notes.value.trim() ? "\n" + notes.value.trim() : "");
-    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-    showToast("Calculator estimate attached to Pilot Request");
-  });
-  updateCalc();
-
-  // Sample Portfolio Triage Demo (strictly illustrative placeholders)
-  const SAMPLE_ASSETS = [
-    { ref: "MR-101", name: "Example House, WC1V", city: "London", sector: "Office", band: "G", group: "critical", area: 1420, rv: 485000, expiry: "Expired", action: "Immediate MEES review & exemption check", note: "Illustrative legacy office suite showing Band G with expired certificate; highest-priority surveyor inspection recommended before lease renewal." },
-    { ref: "MR-102", name: "Unit 4B Northgate Park, B7", city: "Birmingham", sector: "Industrial", band: "F", group: "critical", area: 2150, rv: 165000, expiry: "Aug 2027", action: "Commission assessor & LED/HVAC scope", note: "Illustrative light-industrial unit below Band E threshold; verify PRS Exemptions Register status and tenant fit-out assumptions." },
-    { ref: "MR-103", name: "High Street Corner, CF10", city: "Cardiff", sector: "Retail", band: "F", group: "critical", area: 390, rv: 74000, expiry: "Nov 2026", action: "Urgent re-assessment & lease check", note: "Illustrative Wales non-domestic retail unit (covered by England & Wales MEES regulations); check actual glazing/heating upgrade payback." },
-    { ref: "MR-104", name: "Arndale Terrace 12, M1", city: "Manchester", sector: "Retail", band: "E", group: "watchlist", area: 510, rv: 112000, expiry: "May 2027", action: "Watchlist — model Band C upgrade", note: "Currently compliant at Band E, but flagged on expiry watchlist for potential future uplift planning and re-assessment." },
-    { ref: "MR-105", name: "Thameside Tech Suite, RG1", city: "Reading", sector: "Office", band: "E", group: "watchlist", area: 860, rv: 218000, expiry: "Feb 2028", action: "Include in 2027/28 CapEx review", note: "Compliant today; asset manager watchlist flags mid-term renewal window for low-disruption lighting/controls upgrade modeling." },
-    { ref: "MR-106", name: "Quayside Business Court, BS1", city: "Bristol", sector: "Office", band: "D", group: "watchlist", area: 1190, rv: 242000, expiry: "Sep 2029", action: "Monitor — lighting/BMS quick wins", note: "Band D asset tracked for potential future tightening scenarios; typically lower retrofit friction than F/G units." },
-    { ref: "MR-107", name: "Trade Counter 9, S9", city: "Sheffield", sector: "Industrial", band: "D", group: "watchlist", area: 1640, rv: 95000, expiry: "Jan 2030", action: "Monitor — schedule desk check", note: "Warehouse/trade counter with moderate RV; flagged solely for long-horizon CapEx benchmarking." },
-    { ref: "MR-108", name: "Dockside Logistics Bay, LS10", city: "Leeds", sector: "Logistics", band: "C", group: "compliant", area: 3400, rv: 275000, expiry: "Mar 2032", action: "No immediate MEES action", note: "Meets active Band E threshold with headroom; maintain certificate tracking ahead of expiry." },
-    { ref: "MR-109", name: "Harbour View Chambers, SO14", city: "Southampton", sector: "Office", band: "B", group: "compliant", area: 980, rv: 184000, expiry: "Jul 2033", action: "Compliant — retain in archive", note: "Strong energy performance; useful benchmark comparator inside multi-asset landlord reporting." },
-    { ref: "MR-110", name: "Eastgate Flex Hub, NG2", city: "Nottingham", sector: "Industrial", band: "A", group: "compliant", area: 1850, rv: 138000, expiry: "Oct 2035", action: "Compliant — best-in-class asset", note: "Refurbished commercial bay illustrating top-band EPC rating within a mixed regional portfolio." }
-  ];
-
-  let activeFilter = "all";
-  let filteredAssets = SAMPLE_ASSETS.slice();
-
-  function renderSample() {
-    const q = document.getElementById("sampleSearch").value.trim().toLowerCase();
-    filteredAssets = SAMPLE_ASSETS.filter(a => {
-      if (activeFilter !== "all" && a.group !== activeFilter) return false;
-      if (!q) return true;
-      return (a.ref + " " + a.name + " " + a.city + " " + a.sector + " " + a.band + " " + a.action).toLowerCase().includes(q);
-    });
-
-    const body = document.getElementById("sampleBody");
-    if (filteredAssets.length === 0) {
-      body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--slate-500);">No illustrative properties match this filter.</td></tr>';
-    } else {
-      body.innerHTML = filteredAssets.map(a => {
-        const cap = a.group === "critical" ? fmtGBP(calcReg41Unit(a.rv, true)) : "—";
-        const bCls = "band-" + a.band.toLowerCase();
-        return (
-          '<tr data-ref="' + esc(a.ref) + '">' +
-            '<td><strong class="num">' + esc(a.ref) + '</strong></td>' +
-            '<td>' + esc(a.name) + '</td>' +
-            '<td>' + esc(a.city) + '</td>' +
-            '<td>' + esc(a.sector) + '</td>' +
-            '<td><span class="band-badge ' + esc(bCls) + '">' + esc(a.band) + '</span></td>' +
-            '<td class="num">' + NUM.format(a.area) + '</td>' +
-            '<td class="num">' + fmtGBP(a.rv) + '</td>' +
-            '<td class="num" style="font-weight:700;color:' + (a.group === "critical" ? "var(--crimson)" : "var(--slate-500)") + ';">' + esc(cap) + '</td>' +
-            '<td>' + esc(a.action) + '</td>' +
-          '</tr>'
-        );
-      }).join("");
-    }
-    document.getElementById("sampleCount").textContent = "Showing " + filteredAssets.length + " of " + SAMPLE_ASSETS.length + " illustrative properties.";
-  }
-
-  document.querySelectorAll(".chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      activeFilter = btn.dataset.filter;
-      renderSample();
-    });
-  });
-  document.getElementById("sampleSearch").addEventListener("input", renderSample);
-
-  document.getElementById("sampleBody").addEventListener("click", e => {
-    const tr = e.target.closest("tr[data-ref]");
-    if (!tr) return;
-    const asset = SAMPLE_ASSETS.find(a => a.ref === tr.dataset.ref);
-    if (!asset) return;
-    document.getElementById("modalRef").textContent = asset.ref + " · ILLUSTRATIVE SAMPLE";
-    document.getElementById("modalTitle").textContent = asset.name + " (" + asset.city + ")";
-    const cap = asset.group === "critical" ? fmtGBP(calcReg41Unit(asset.rv, true)) : "Compliant / N/A today";
-    document.getElementById("modalGrid").innerHTML = [
-      ["EPC Band", asset.band],
-      ["Sector", asset.sector],
-      ["Floor Area", NUM.format(asset.area) + " m²"],
-      ["Est. Rateable Value", fmtGBP(asset.rv)],
-      ["EPC Expiry Status", asset.expiry],
-      ["Max Reg. 41 (3+ mo)", cap]
-    ].map(([k, v]) => '<div class="m-kv"><span>' + esc(k) + '</span><strong class="num">' + esc(v) + '</strong></div>').join("");
-    document.getElementById("modalNote").innerHTML = "<strong>Triage Note:</strong> " + esc(asset.note);
-    document.getElementById("assetModal").classList.add("open");
-  });
-
-  function closeModal() { document.getElementById("assetModal").classList.remove("open"); }
-  document.getElementById("modalClose").addEventListener("click", closeModal);
-  document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-  document.getElementById("modalAuditBtn").addEventListener("click", closeModal);
-  document.getElementById("assetModal").addEventListener("click", e => {
-    if (e.target.id === "assetModal") closeModal();
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-  document.getElementById("exportCsvBtn").addEventListener("click", () => {
-    const header = ["Ref", "Illustrative_Property", "City", "Sector", "EPC_Band", "Area_sqm", "Est_RV_GBP", "Max_Reg41_3mo_GBP", "EPC_Expiry", "Triage_Action"];
-    const rows = [header.map(csvCell).join(",")];
-    filteredAssets.forEach(a => {
-      const cap = a.group === "critical" ? Math.round(calcReg41Unit(a.rv, true)) : 0;
-      rows.push([a.ref, a.name, a.city, a.sector, a.band, a.area, a.rv, cap, a.expiry, a.action].map(csvCell).join(","));
-    });
-    const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "uk_meesradar_illustrative_sample.csv";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showToast("Downloaded filtered sample CSV (" + filteredAssets.length + " rows)");
-  });
-  renderSample();
-
-  // Pricing currency toggle + package pre-select
-  document.querySelectorAll(".curr-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".curr-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const isUsd = btn.dataset.curr === "USD";
-      document.querySelectorAll("[data-gbp]").forEach(el => {
-        el.textContent = isUsd ? el.dataset.usd : el.dataset.gbp;
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-select-pkg]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const sel = document.getElementById("fPkg");
-      sel.value = btn.dataset.selectPkg;
-      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-      showToast("Selected: " + btn.dataset.selectPkg.split(" (")[0]);
-    });
-  });
-
-  // Brief intake form
-  let latestBriefText = "";
-  document.getElementById("briefForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("fName").value.trim();
-    const email = document.getElementById("fEmail").value.trim();
-    const firm = document.getElementById("fFirm").value.trim();
-    const units = document.getElementById("fUnits").value;
-    const pkg = document.getElementById("fPkg").value;
-    const notes = document.getElementById("fNotes").value.trim() || "None specified";
-    const err = document.getElementById("formErr");
-
-    if (!name || !firm || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      err.style.display = "block";
-      return;
-    }
-    err.style.display = "none";
-
-    latestBriefText = [
-      "UK MEESRadar — Pilot Triage Brief",
-      "----------------------------------------",
-      "Name        : " + name,
-      "Work Email  : " + email,
-      "Firm        : " + firm,
-      "Units Scope : " + units,
-      "Package     : " + pkg,
-      "Notes       : " + notes
-    ].join("\n");
-
-    const subject = "UK MEESRadar Enquiry — " + firm + " (" + pkg.split(" (")[0] + ")";
-    document.getElementById("briefText").textContent = latestBriefText;
-    document.getElementById("mailtoLink").href =
-      "mailto:priyanshuukesharii13@gmail.com?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(latestBriefText);
-    document.getElementById("briefOutput").style.display = "block";
-    showToast("Email brief generated");
-  });
-
-  document.getElementById("copyBriefBtn").addEventListener("click", () => {
-    if (!latestBriefText) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(latestBriefText).then(() => showToast("Brief copied to clipboard"));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = latestBriefText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Brief copied to clipboard");
-    }
-  });
-
-  document.getElementById("dlBriefBtn").addEventListener("click", () => {
-    if (!latestBriefText) return;
-    const blob = new Blob([latestBriefText], { type: "text/plain;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "meesradar_pilot_brief.txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("Downloaded meesradar_pilot_brief.txt");
-  });
-
-  // FAQ accordion
-  document.querySelectorAll(".faq-q").forEach(btn => {
-    btn.addEventListener("click", () => {
-      btn.parentElement.classList.toggle("open");
-    });
-  });
-})();
-</script>
+<script src="assets/mees-engine.js"></script>
+<script src="assets/report-generator.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
